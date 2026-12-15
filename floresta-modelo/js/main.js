@@ -213,13 +213,19 @@
   // Vídeos de fundo (hero, Dobra 2, faixa de Quem conduz): só carregam e tocam quando estão na tela
   var saveData = navigator.connection && navigator.connection.saveData;
   var bgVideos = document.querySelectorAll("video[data-bg]");
+  if (window.matchMedia("(max-width: 699px)").matches) {
+    Array.prototype.forEach.call(bgVideos, function (v) { var pm = v.getAttribute("data-poster-m"); if (pm) v.setAttribute("poster", pm); });
+  }
   if (bgVideos.length && !reduce && !saveData && hasIO) {
     // iOS: "muted" e "playsinline" precisam estar nas propriedades, não só nos atributos
     var bgVisible = [];
     function playBg(v) {
       v.muted = true; v.defaultMuted = true; v.playsInline = true; v.autoplay = true;
       v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", "");
-      if (!v.getAttribute("src")) { v.src = v.getAttribute("data-bg"); v.load(); }
+      if (!v.getAttribute("src")) {
+        var mob = v.getAttribute("data-bg-m") && window.matchMedia("(max-width: 699px)").matches;
+        v.src = v.getAttribute(mob ? "data-bg-m" : "data-bg"); v.load();
+      }
       var p = v.play(); if (p && p.catch) p.catch(function () { armRetry(); });
     }
     // Se o celular recusar o play automático (ex.: modo de pouca energia), tenta de novo no primeiro toque ou rolagem
