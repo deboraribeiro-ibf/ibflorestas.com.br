@@ -34,14 +34,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/styles.css?v=20261215b">
+  <link rel="stylesheet" href="css/styles.css?v=20261215d">
 
   <!-- ===================== Rastreamento =====================
        Os IDs ficam em js/config.js. Com IDs vazios, nada é carregado.
        GTM, GA4 e Meta Pixel são injetados por js/main.js. -->
-  <script src="js/config.js?v=20261215b"></script>
-  <script src="js/vendor/lenis.min.js?v=20261215b" defer></script>
-  <script src="js/main.js?v=20261215b" defer></script>
+  <script src="js/config.js?v=20261215d"></script>
+  <script src="js/vendor/lenis.min.js?v=20261215d" defer></script>
+  <script src="js/main.js?v=20261215d" defer></script>
 </head>
 <body>
 <a class="skip" href="#formulario">Pular para o formulário</a>
@@ -73,8 +73,14 @@
 <header class="site-header">
   <div class="wrap">
     <a class="logo" href="#topo">
-      <picture><source srcset="assets/img/logo-ibf-96.webp 1x, assets/img/logo-ibf-192.webp 2x" type="image/webp"><img class="logo__img" src="assets/img/logo-ibf-96.png" srcset="assets/img/logo-ibf-96.png 1x, assets/img/logo-ibf-192.png 2x" width="48" height="48" alt="IBF"></picture>
+      <picture><source srcset="assets/img/logo-ibf-texto-claro-104.webp 1x, assets/img/logo-ibf-texto-claro-208.webp 2x" type="image/webp"><img class="logo__img" src="assets/img/logo-ibf-texto-claro-104.png" srcset="assets/img/logo-ibf-texto-claro-104.png 1x, assets/img/logo-ibf-texto-claro-208.png 2x" width="136" height="52" alt="IBF – Instituto Brasileiro de Florestas"></picture>
     </a>
+        <nav class="topnav" aria-label="Seções da página">
+          <a href="#o-que-voce-vai-ver" data-nav="o-que-voce-vai-ver">O que você vai ver</a>
+          <a href="#como-funciona" data-nav="como-funciona">Como funciona</a>
+          <a href="#quem-conduz" data-nav="quem-conduz">Quem conduz</a>
+          <a href="#formulario" data-nav="formulario" class="topnav__cta">Agendar</a>
+        </nav>
         <nav class="social" aria-label="Contato e redes sociais">
       <a class="social__link social__link--tel" href="tel:+554391007361" data-track="phone_click" aria-label="Ligar para (43) 9100-7361">
         <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span class="social__num">(43) 9100-7361</span>
@@ -90,6 +96,7 @@
       </a>
     </nav>
   </div>
+  <div class="progress" aria-hidden="true"><span></span></div>
 </header>
 
 <main id="topo">
@@ -199,7 +206,7 @@
           </div>
         </li>
         <li class="card reveal">
-          <figure class="card__fig"><picture><source type="image/webp" srcset="assets/img/viveiro-800.webp 800w, assets/img/viveiro-1200.webp 1200w" sizes="(min-width:1024px) 380px, 85vw"><img src="assets/img/viveiro-800.jpg" srcset="assets/img/viveiro-800.jpg 800w, assets/img/viveiro-1200.jpg 1200w" sizes="(min-width:1024px) 380px, 85vw" width="1200" height="900" loading="lazy" decoding="async" alt="Mudas de mogno africano no viveiro"></picture><figcaption>Mudas no viveiro</figcaption></figure>
+          <figure class="card__fig"><picture><source type="image/webp" srcset="assets/img/viveiro-800.webp 800w, assets/img/viveiro-1200.webp 1200w" sizes="(min-width:1024px) 380px, 85vw"><img src="assets/img/viveiro-800.jpg" srcset="assets/img/viveiro-800.jpg 800w, assets/img/viveiro-1200.jpg 1200w" sizes="(min-width:1024px) 380px, 85vw" width="1200" height="900" loading="lazy" decoding="async" alt="Viveiro de mudas de mogno africano visto de cima, com fileiras e irrigação"></picture><figcaption>Viveiro de mudas</figcaption></figure>
           <div class="card__body">
             <span class="card__icon" aria-hidden="true"><svg class="icon"><use href="#i-barn"/></svg></span>
             <h3>Infraestrutura e gestão</h3>
@@ -207,7 +214,7 @@
           </div>
         </li>
         <li class="card reveal">
-          <figure class="card__fig"><picture><source type="image/webp" srcset="assets/img/gestao-800.webp 800w, assets/img/gestao-1200.webp 1200w" sizes="(min-width:1024px) 380px, 85vw"><img src="assets/img/gestao-800.jpg" srcset="assets/img/gestao-800.jpg 800w, assets/img/gestao-1200.jpg 1200w" sizes="(min-width:1024px) 380px, 85vw" width="1200" height="900" loading="lazy" decoding="async" alt="Mãos da equipe técnica sobre o mapa das fazendas de mogno africano, com áreas em hectares"></picture><figcaption>Mapa das áreas usado no planejamento</figcaption></figure>
+          <figure class="card__fig"><picture><source type="image/webp" srcset="assets/img/gestao-800.webp 800w, assets/img/gestao-1200.webp 1200w" sizes="(min-width:1024px) 380px, 85vw"><img src="assets/img/gestao-800.jpg" srcset="assets/img/gestao-800.jpg 800w, assets/img/gestao-1200.jpg 1200w" sizes="(min-width:1024px) 380px, 85vw" width="1200" height="900" loading="lazy" decoding="async" alt="Técnica da equipe trabalhando no computador, com o mapa das áreas na parede"></picture><figcaption>Equipe técnica no escritório</figcaption></figure>
           <div class="card__body">
             <span class="card__icon" aria-hidden="true"><svg class="icon"><use href="#i-clipboard"/></svg></span>
             <h3>Modelo de gestão em funcionamento</h3>
@@ -215,7 +222,7 @@
           </div>
         </li>
         <li class="card reveal">
-          <figure class="card__fig"><picture><source type="image/webp" srcset="assets/img/conversa-800.webp 800w, assets/img/conversa-1200.webp 1200w" sizes="(min-width:1024px) 380px, 85vw"><img src="assets/img/conversa-800.jpg" srcset="assets/img/conversa-800.jpg 800w, assets/img/conversa-1200.jpg 1200w" sizes="(min-width:1024px) 380px, 85vw" width="1200" height="900" loading="lazy" decoding="async" alt="Higino Aquino ao lado de dois integrantes da equipe técnica da IBF"></picture><figcaption>Equipe técnica explicando a operação</figcaption></figure>
+          <figure class="card__fig"><picture><source type="image/webp" srcset="assets/img/conversa-800.webp 800w, assets/img/conversa-1200.webp 1200w" sizes="(min-width:1024px) 380px, 85vw"><img src="assets/img/conversa-800.jpg" srcset="assets/img/conversa-800.jpg 800w, assets/img/conversa-1200.jpg 1200w" sizes="(min-width:1024px) 380px, 85vw" width="1200" height="900" loading="lazy" decoding="async" alt="Equipe técnica conversando em campo, um deles apontando para as árvores"></picture><figcaption>Conversa com a equipe em campo</figcaption></figure>
           <div class="card__body">
             <span class="card__icon" aria-hidden="true"><svg class="icon"><use href="#i-chat"/></svg></span>
             <h3>Perguntas diretas aos responsáveis</h3>
@@ -238,18 +245,25 @@
         <p class="lead">A visita é conduzida por profissionais diretamente envolvidos no planejamento e na execução da Floresta Modelo. O objetivo é que você ouça explicações técnicas no local onde o trabalho acontece e tire as dúvidas que importam para a sua decisão.</p>
       </header>
 
-      <ul class="people people--2">
+      <ul class="people people--3">
         <li class="person reveal">
-          <div class="person__media" data-clip="assets/video/guia-visita.mp4" data-clip-title="Apresentação da engenheira que guia a visita"><picture class="person__photo"><source type="image/webp" srcset="assets/img/guia-1.webp"><img src="assets/img/guia-1.jpg" width="576" height="720" loading="lazy" decoding="async" alt="Engenheira da IBF que guia a visita, em meio às árvores de mogno africano"></picture><button class="clip__play" type="button" aria-label="Reproduzir o vídeo de apresentação da engenheira que guia a visita"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>5 s</span></button></div>
-          <h3 class="person__name"><span class="tbd">[Nome]</span></h3>
-          <p class="person__role"><span class="tbd">[Cargo / área de atuação]</span></p>
+          <picture class="person__photo"><source type="image/webp" srcset="assets/img/jasiel-1.webp"><img src="assets/img/jasiel-1.jpg" width="576" height="720" loading="lazy" decoding="async" alt="Jasiel Lima, gerente de operações florestais da IBF, no viveiro de mudas"></picture>
+          <h3 class="person__name">Jasiel Lima</h3>
+          <p class="person__role">Gerente de Operações Florestais</p>
           <p class="person__bio"><span class="tbd">[Formação, experiência e responsabilidade]</span></p>
           <p class="person__quote">O que eu explico durante a visita: <span class="tbd">[1 frase objetiva]</span>.</p>
         </li>
         <li class="person reveal">
-          <div class="ph ph--portrait" role="img" aria-label="Espaço para a foto de Jasiel no viveiro"><span class="ph__label" aria-hidden="true">FOTO REAL 4:5: Jasiel no viveiro</span></div>
-          <h3 class="person__name">Jasiel <span class="tbd">[sobrenome]</span></h3>
-          <p class="person__role">Responsável pelo viveiro</p>
+          <div class="person__media" data-clip="assets/video/guia-visita.mp4" data-clip-title="Apresentação de Laura Duarte, que guia a visita"><picture class="person__photo"><source type="image/webp" srcset="assets/img/guia-1.webp"><img src="assets/img/guia-1.jpg" width="576" height="720" loading="lazy" decoding="async" alt="Laura Duarte, supervisora geral da IBF, em meio às árvores de mogno africano"></picture><button class="clip__play" type="button" aria-label="Reproduzir o vídeo de apresentação de Laura Duarte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>5 s</span></button></div>
+          <h3 class="person__name">Laura Duarte</h3>
+          <p class="person__role">Supervisora Geral</p>
+          <p class="person__bio"><span class="tbd">[Formação, experiência e responsabilidade]</span></p>
+          <p class="person__quote">O que eu explico durante a visita: <span class="tbd">[1 frase objetiva]</span>.</p>
+        </li>
+        <li class="person reveal">
+          <div class="ph ph--portrait" role="img" aria-label="Espaço para a foto de Igor Bianchi"><span class="ph__label" aria-hidden="true">FOTO REAL 4:5: Igor Bianchi</span></div>
+          <h3 class="person__name">Igor Bianchi</h3>
+          <p class="person__role">Engenheiro Florestal</p>
           <p class="person__bio"><span class="tbd">[Formação, experiência e responsabilidade]</span></p>
           <p class="person__quote">O que eu explico durante a visita: <span class="tbd">[1 frase objetiva]</span>.</p>
         </li>
@@ -369,7 +383,7 @@
   <div class="wrap">
     <div class="footer-grid">
       <div>
-        <span class="logo"><picture><source srcset="assets/img/logo-ibf-96.webp 1x, assets/img/logo-ibf-192.webp 2x" type="image/webp"><img class="logo__img" src="assets/img/logo-ibf-96.png" srcset="assets/img/logo-ibf-96.png 1x, assets/img/logo-ibf-192.png 2x" width="56" height="56" alt="IBF"></picture></span>
+        <span class="logo"><picture><source srcset="assets/img/logo-ibf-texto-88.webp 1x, assets/img/logo-ibf-texto-176.webp 2x" type="image/webp"><img class="logo__img" src="assets/img/logo-ibf-texto-88.png" srcset="assets/img/logo-ibf-texto-88.png 1x, assets/img/logo-ibf-texto-176.png 2x" width="147" height="56" alt="IBF – Instituto Brasileiro de Florestas"></picture></span>
         <p class="footer-data"><span class="tbd">[Razão social · CNPJ · endereço]</span></p>
       </div>
       <div>
