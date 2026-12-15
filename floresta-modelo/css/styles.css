@@ -127,10 +127,11 @@ a{color:inherit}
 .video__play:hover{transform:scale(1.06);background:var(--branco)}
 .video__play svg{width:28px;height:28px;margin-left:4px;fill:currentColor}
 .video iframe,.video video{width:100%;aspect-ratio:16/9;border:0;background:#000}
-.video__msg{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(30,18,13,.92);color:var(--areia);font-size:.85rem;padding:10px 12px;border-radius:4px}
+.video__msg{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(12,55,51,.92);color:var(--areia);font-size:.85rem;padding:10px 12px;border-radius:4px}
 @media (max-width:599px){.video__play{width:62px;height:62px}.ph--video .ph__label{font-size:.62rem;max-width:80%}}
 
 /* ---------- Dobra 2 — Panorama ---------- */
+.panorama{background:var(--floresta)}
 .panorama__text{max-width:30em;margin-inline:auto;text-align:center;font-family:var(--serif);font-size:clamp(1.2rem, 2.3vw, 1.6rem);line-height:1.55;color:var(--branco)}
 @media (max-width:599px){.panorama__text{text-align:left}}
 
@@ -281,8 +282,8 @@ fieldset[aria-invalid=true] .radio{border-color:var(--erro)}
 
 /* Fundo do formulário: tronco visto de baixo, escurecido */
 .section--photo{position:relative;isolation:isolate;
-  background-image:linear-gradient(rgba(30,18,13,.88), rgba(30,18,13,.93)), url("../assets/img/tronco-1600.jpg");
-  background-image:linear-gradient(rgba(30,18,13,.88), rgba(30,18,13,.93)), image-set(url("../assets/img/tronco-1600.webp") type("image/webp"), url("../assets/img/tronco-1600.jpg") type("image/jpeg"));
+  background-image:linear-gradient(rgba(12,55,51,.90), rgba(12,55,51,.94)), url("../assets/img/tronco-1600.jpg");
+  background-image:linear-gradient(rgba(12,55,51,.90), rgba(12,55,51,.94)), image-set(url("../assets/img/tronco-1600.webp") type("image/webp"), url("../assets/img/tronco-1600.jpg") type("image/jpeg"));
   background-size:cover;background-position:center}
 
 /* Foto da guia (Dobra 5) */
@@ -313,6 +314,14 @@ html.lenis,html.lenis body{height:auto}
 /* Cabeçalho ganha sombra depois que a página rola */
 .site-header{transition:box-shadow .3s ease, background-color .3s ease}
 .site-header.is-scrolled{box-shadow:0 6px 24px -12px rgba(35,39,42,.25)}
+
+/* Dobra 2: vídeo de fundo em movimento */
+.panorama{position:relative;overflow:hidden;isolation:isolate;min-height:clamp(420px, 72vh, 720px);display:flex;align-items:center;background:var(--floresta)}
+.panorama__media{position:absolute;inset:-12% 0;z-index:-2;will-change:transform}
+.panorama__video{width:100%;height:100%;object-fit:cover;display:block}
+.panorama::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg, rgba(12,55,51,.78) 0%, rgba(12,55,51,.62) 45%, rgba(12,55,51,.82) 100%)}
+.panorama__text{text-shadow:0 2px 18px rgba(0,0,0,.25)}
 
 /* Texto da Dobra 2 aparece palavra por palavra */
 .js [data-words] .w{display:inline-block;opacity:0;transform:translateY(.5em);filter:blur(4px);
@@ -356,7 +365,8 @@ html.lenis,html.lenis body{height:auto}
   .js .hero-in > *{animation:none}
   .js .reveal .card__fig img,.js .reveal .person__photo img,.js .feature img{transform:none}
   .js .step::before,.js .step__num{transform:none}
-  }
+  .panorama__media{inset:0}
+}
 
 /* =========================================================
    FUNDOS EM MOVIMENTO (hero e faixa de Quem conduz)
@@ -365,14 +375,12 @@ html.lenis,html.lenis body{height:auto}
 .bgv video{width:100%;height:100%;object-fit:cover;display:block}
 
 /* Hero escuro sobre o loop "o Polo visto do alto" */
-.hero{position:relative;isolation:isolate;overflow:hidden;background:#1E120D;color:#FCEFE3}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--floresta);color:#fff}
 .hero .bgv{inset:-6% 0}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;
-  background:
-    linear-gradient(90deg, rgba(30,18,13,.62) 0%, rgba(30,18,13,.18) 70%),
-    linear-gradient(180deg, rgba(30,18,13,.70) 0%, rgba(30,18,13,.66) 45%, rgba(30,18,13,.86) 100%)}
-@media (max-width:959px){.hero::before{background:linear-gradient(180deg, rgba(30,18,13,.80) 0%, rgba(30,18,13,.72) 50%, rgba(30,18,13,.88) 100%)}}
-.hero h1{color:#FCEFE3;text-shadow:0 2px 24px rgba(0,0,0,.3)}
+  background:linear-gradient(90deg, rgba(12,55,51,.92) 0%, rgba(12,55,51,.74) 45%, rgba(12,55,51,.48) 100%)}
+@media (max-width:959px){.hero::before{background:linear-gradient(180deg, rgba(12,55,51,.9) 0%, rgba(12,55,51,.72) 55%, rgba(12,55,51,.6) 100%)}}
+.hero h1{color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.25)}
 .hero__sub{color:#E8C8B0}
 .hero .seal{color:#fff;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.35);backdrop-filter:blur(4px)}
 .hero{--focus:#fff}
@@ -384,10 +392,3 @@ html.lenis,html.lenis body{height:auto}
 .band__icon{background:rgba(255,255,255,.06)}
 
 @media (prefers-reduced-motion:reduce){.hero .bgv{inset:0}}
-
-/* Dobras 1 e 2 unidas: mesmo fundo (aplicações da madeira) */
-.hero--uni{padding-bottom:clamp(72px, 11vw, 140px)}
-.hero__panorama{position:relative;margin-top:clamp(72px, 11vw, 140px)}
-.hero__panorama::before{content:"";display:block;width:64px;height:1px;margin:0 auto clamp(32px, 5vw, 48px);background:rgba(252,239,227,.45)}
-.hero__panorama .panorama__text{color:#FCEFE3;max-width:30em;margin-inline:auto;text-align:center;font-family:var(--serif);font-size:clamp(1.25rem, 2.4vw, 1.7rem);line-height:1.55;text-shadow:0 2px 18px rgba(0,0,0,.35)}
-@media (max-width:599px){.hero__panorama .panorama__text{text-align:left}.hero__panorama::before{margin-left:0}}
