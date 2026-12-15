@@ -34,14 +34,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/styles.css?v=20261215l">
+  <link rel="stylesheet" href="css/styles.css?v=20261215m">
 
   <!-- ===================== Rastreamento =====================
        Os IDs ficam em js/config.js. Com IDs vazios, nada é carregado.
        GTM, GA4 e Meta Pixel são injetados por js/main.js. -->
-  <script src="js/config.js?v=20261215l"></script>
-  <script src="js/vendor/lenis.min.js?v=20261215l" defer></script>
-  <script src="js/main.js?v=20261215l" defer></script>
+  <script src="js/config.js?v=20261215m"></script>
+  <script src="js/vendor/lenis.min.js?v=20261215m" defer></script>
+  <script src="js/main.js?v=20261215m" defer></script>
 </head>
 <body>
 <a class="skip" href="#formulario">Pular para o formulário</a>
@@ -358,14 +358,15 @@
           </div>
 
           <p class="f__err f__err--form" id="e-form" role="alert"></p>
-          <button class="btn btn--block" type="submit" id="submit-btn">Confirmar pedido de visita</button>
+          <button class="btn btn--block" type="submit" id="submit-btn"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> Enviar pedido pelo WhatsApp</button>
           <p class="form-legal">Ao enviar, você concorda em receber contato sobre a visita e informações relacionadas ao modelo. Seus dados serão utilizados conforme a <a href="https://ibflorestas.com.br/politica-de-privacidade" target="_blank" rel="noopener">política de privacidade</a>.</p>
         </form>
 
         <div class="success" id="form-success" role="status" tabindex="-1" hidden>
           <span class="success__icon" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
-          <p class="success__title">Pedido recebido.</p>
-          <p>Nossa equipe entrará em contato pelo WhatsApp para confirmar a disponibilidade da data escolhida e orientar você sobre a logística da visita.</p>
+          <p class="success__title">Falta só um toque.</p>
+          <p>Abrimos o seu WhatsApp com os dados do pedido já preenchidos. Toque em enviar para concluir. Nossa equipe responde por lá para confirmar a data e orientar sobre a logística da visita.</p>
+          <p><a class="btn" id="form-wa-again" href="#" target="_blank" rel="noopener" data-cta="formulario_whatsapp_novamente">Abrir o WhatsApp novamente</a></p>
         </div>
       </div>
     </div>

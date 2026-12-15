@@ -520,22 +520,50 @@
     if (firstBad) { firstBad.focus(); return; }
 
     var btn = $("submit-btn"), original = btn.textContent;
-    btn.disabled = true; btn.textContent = "Enviando…";
-
     var endpoint = (CFG.formEndpoint || "").trim();
     var fd = new FormData(form);
-    var req = endpoint
-      ? fetch(endpoint, { method: "POST", body: fd, headers: { Accept: "application/json" } })
-          .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); })
-      : new Promise(function (res) { setTimeout(res, 600); });
 
-    req.then(function () {
-      track("lead", { visitantes: fd.get("visitantes"), conhece_modelo: fd.get("conhece_modelo") });
+    // Sem endpoint configurado: o pedido segue pelo WhatsApp, com os dados já preenchidos na mensagem
+    if (!endpoint) {
+      var d = String(fd.get("data_preferida") || "").split("-");
+      var dataBR = d.length === 3 ? d[2] + "/" + d[1] + "/" + d[0] : fd.get("data_preferida");
+      var origem = [fd.get("utm_source"), fd.get("utm_campaign")].filter(Boolean).join(" / ");
+      var linhas = [
+        "Olá! Gostaria de agendar uma visita à Floresta Modelo.",
+        "",
+        "Nome: " + fd.get("nome"),
+        "WhatsApp: " + fd.get("whatsapp"),
+        "E-mail: " + fd.get("email"),
+        "Cidade/UF: " + fd.get("cidade_uf"),
+        "Data preferida: " + dataBR,
+        "Número de visitantes: " + fd.get("visitantes"),
+        "Já conhece o modelo: " + (fd.get("conhece_modelo") === "sim" ? "Sim" : "Não")
+      ];
+      if (origem) linhas.push("Origem: " + origem);
+      var waUrl = "https://wa.me/" + String(CFG.whatsappNumber || "554391007361").replace(/\D/g, "") +
+        "?text=" + encodeURIComponent(linhas.join("\n"));
+      track("lead", { visitantes: fd.get("visitantes"), conhece_modelo: fd.get("conhece_modelo"), canal: "whatsapp" });
+      track("whatsapp_click", { cta: "formulario" });
+      var w = null;
+      try { w = window.open(waUrl, "_blank"); if (w) w.opener = null; } catch (_) {}
+      var again = $("form-wa-again"); if (again) again.href = waUrl;
       form.hidden = true;
-      var ok = $("form-success"); ok.hidden = false; ok.focus();
-    }).catch(function () {
-      btn.disabled = false; btn.textContent = original;
-      $("e-form").textContent = "Não foi possível enviar agora. Verifique sua conexão e tente novamente.";
-    });
+      var okWa = $("form-success"); okWa.hidden = false; okWa.focus();
+      // se o navegador bloqueou a nova aba (comum no celular), abre na mesma
+      if (!w) setTimeout(function () { window.location.href = waUrl; }, 400);
+      return;
+    }
+
+    btn.disabled = true; btn.textContent = "Enviando…";
+    fetch(endpoint, { method: "POST", body: fd, headers: { Accept: "application/json" } })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); })
+      .then(function () {
+        track("lead", { visitantes: fd.get("visitantes"), conhece_modelo: fd.get("conhece_modelo") });
+        form.hidden = true;
+        var ok = $("form-success"); ok.hidden = false; ok.focus();
+      }).catch(function () {
+        btn.disabled = false; btn.textContent = original;
+        $("e-form").textContent = "Não foi possível enviar agora. Verifique sua conexão e tente novamente.";
+      });
   });
 })();
