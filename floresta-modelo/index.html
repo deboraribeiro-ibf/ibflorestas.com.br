@@ -34,14 +34,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/styles.css?v=20261215h">
+  <link rel="stylesheet" href="css/styles.css?v=20261215l">
 
   <!-- ===================== Rastreamento =====================
        Os IDs ficam em js/config.js. Com IDs vazios, nada é carregado.
        GTM, GA4 e Meta Pixel são injetados por js/main.js. -->
-  <script src="js/config.js?v=20261215h"></script>
-  <script src="js/vendor/lenis.min.js?v=20261215h" defer></script>
-  <script src="js/main.js?v=20261215h" defer></script>
+  <script src="js/config.js?v=20261215l"></script>
+  <script src="js/vendor/lenis.min.js?v=20261215l" defer></script>
+  <script src="js/main.js?v=20261215l" defer></script>
 </head>
 <body>
 <a class="skip" href="#formulario">Pular para o formulário</a>
@@ -120,7 +120,7 @@
 
       <div class="hero__media hero-in">
         <div class="video" id="hero-video">
-          <!-- Capa do vídeo (o vídeo só carrega no clique; arquivo em js/config.js → videoEmbedUrl) -->
+          <!-- Capa do vídeo: fica visível até o YouTube carregar (link em js/config.js → videoEmbedUrl) -->
           <picture class="video__poster">
             <source srcset="assets/img/video-poster.webp" type="image/webp">
             <img src="assets/img/video-poster.jpg" width="1280" height="720" fetchpriority="high"
@@ -137,7 +137,7 @@
   <!-- ===================== DOBRA 2 — PANORAMA DO MERCADO ===================== -->
   <section class="section panorama on-dark" aria-label="Panorama do mercado">
     <div class="panorama__media" aria-hidden="true" data-parallax="0.12">
-      <video class="panorama__video" muted loop playsinline preload="none" poster="assets/img/panorama-poster.jpg" data-bg="assets/video/panorama-loop.mp4"></video>
+      <video class="panorama__video" muted loop playsinline preload="none" poster="assets/img/panorama-poster-2.jpg" data-poster-m="assets/img/panorama-poster-2-m.jpg" data-bg="assets/video/panorama-loop-2.mp4" data-bg-m="assets/video/panorama-loop-2-m.mp4"></video>
     </div>
     <div class="wrap">
       <p class="panorama__text reveal" data-words>Há séculos, marcenaria fina, instrumentos musicais e embarcações dependem de madeiras escolhidas pela qualidade e pela origem. No mercado specialty, cada peça é valorizada pelo que é, não pelo volume em que é vendida. E uma árvore não se acelera: o tempo que ela leva para amadurecer faz parte do valor.</p>
@@ -214,7 +214,7 @@
           </div>
         </li>
         <li class="card reveal">
-          <figure class="card__fig"><picture><source type="image/webp" srcset="assets/img/gestao-800.webp 800w, assets/img/gestao-1200.webp 1200w" sizes="(min-width:1024px) 380px, 85vw"><img src="assets/img/gestao-800.jpg" srcset="assets/img/gestao-800.jpg 800w, assets/img/gestao-1200.jpg 1200w" sizes="(min-width:1024px) 380px, 85vw" width="1200" height="900" loading="lazy" decoding="async" alt="Técnica da equipe trabalhando no computador, com o mapa das áreas na parede"></picture><figcaption>Equipe técnica no escritório</figcaption></figure>
+          <figure class="card__fig"><picture><source type="image/webp" srcset="assets/img/equipe-800.webp 800w, assets/img/equipe-1200.webp 1200w" sizes="(min-width:1024px) 380px, 85vw"><img src="assets/img/equipe-800.jpg" srcset="assets/img/equipe-800.jpg 800w, assets/img/equipe-1200.jpg 1200w" sizes="(min-width:1024px) 380px, 85vw" width="1200" height="900" loading="lazy" decoding="async" alt="Equipe da IBF trabalhando lado a lado no escritório"></picture><figcaption>Equipe no escritório</figcaption></figure>
           <div class="card__body">
             <span class="card__icon" aria-hidden="true"><svg class="icon"><use href="#i-clipboard"/></svg></span>
             <h3>Modelo de gestão em funcionamento</h3>
@@ -359,7 +359,7 @@
 
           <p class="f__err f__err--form" id="e-form" role="alert"></p>
           <button class="btn btn--block" type="submit" id="submit-btn">Confirmar pedido de visita</button>
-          <p class="form-legal">Ao enviar, você concorda em receber contato sobre a visita e informações relacionadas ao modelo. Seus dados serão utilizados conforme a <a href="politica-de-privacidade.html">política de privacidade</a>.</p>
+          <p class="form-legal">Ao enviar, você concorda em receber contato sobre a visita e informações relacionadas ao modelo. Seus dados serão utilizados conforme a <a href="https://ibflorestas.com.br/politica-de-privacidade" target="_blank" rel="noopener">política de privacidade</a>.</p>
         </form>
 
         <div class="success" id="form-success" role="status" tabindex="-1" hidden>
@@ -378,19 +378,23 @@
     <div class="footer-grid">
       <div>
         <span class="logo"><picture><source srcset="assets/img/logo-ibf-texto-88.webp 1x, assets/img/logo-ibf-texto-176.webp 2x" type="image/webp"><img class="logo__img" src="assets/img/logo-ibf-texto-88.png" srcset="assets/img/logo-ibf-texto-88.png 1x, assets/img/logo-ibf-texto-176.png 2x" width="147" height="56" alt="IBF – Instituto Brasileiro de Florestas"></picture></span>
-        <p class="footer-data"><span class="tbd">[Razão social · CNPJ · endereço]</span></p>
+        <p class="footer-data">Instituto Brasileiro de Florestas LTDA<br>CNPJ 35.273.310/0001-64</p>
+      </div>
+      <div>
+        <p class="footer-title">Endereços</p>
+        <address class="footer-addr"><strong>IBF Londrina</strong><br>Av. Aminthas de Barros, 611 – Sala 04<br>Ipanema, Londrina/PR<br>86015-180</address>
+        <address class="footer-addr"><strong>IBF Curitiba</strong><br>R. Cândido de Abreu, 470 – Sala 411<br>Centro Cívico, Curitiba/PR<br>80530-000</address>
       </div>
       <div>
         <p class="footer-title">Contato</p>
-        <p><a href="tel:+554391007361" data-track="phone_click">(43) 9100-7361</a></p>
-        <p><a href="https://wa.me/554391007361?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20uma%20visita%20%C3%A0%20Floresta%20Modelo." target="_blank" rel="noopener" data-wa data-cta="rodape_whatsapp">WhatsApp</a></p>
-        <p><span class="tbd">[e-mail]</span></p>
+        <p><a href="https://wa.me/554391007361?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20uma%20visita%20%C3%A0%20Floresta%20Modelo." target="_blank" rel="noopener" data-wa data-cta="rodape_whatsapp">(43) 9100-7361</a> <span class="footer-note">WhatsApp</span></p>
+        <p><a href="tel:+551140635206" data-track="phone_click">(11) 4063-5206</a></p>
+        <p><a href="mailto:contato@ibflorestas.org.br">contato@ibflorestas.org.br</a></p>
       </div>
-      <nav aria-label="Documentos legais">
-        <p class="footer-title">Documentos</p>
+      <nav aria-label="Links">
+        <p class="footer-title">Links</p>
         <ul class="footer-links">
-          <li><a href="politica-de-privacidade.html">Política de Privacidade</a></li>
-          <li><a href="termos.html">Termos</a></li>
+          <li><a href="https://ibflorestas.com.br/politica-de-privacidade" target="_blank" rel="noopener">Política de Privacidade</a></li>
         </ul>
       </nav>
     </div>
