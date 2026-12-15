@@ -535,3 +535,6 @@ html.lenis,html.lenis body{height:auto}
 .rd-fallback{text-align:center}
 .rd-fallback p{margin:0 0 16px;color:var(--tinta-2)}
 .rd-form .rd-fallback .btn{color:var(--branco)!important}
+/* Formulário do RD: esconde o título que o RD insere no bloco (o título da seção já está na LP) */
+.rd-form h1,.rd-form h2,.rd-form h3,.rd-form h4,.rd-form h5,.rd-form h6,
+.rd-form [class*="form__title"],.rd-form [class*="form-title"],.rd-form .bricks--component-text:first-child{display:none!important}
