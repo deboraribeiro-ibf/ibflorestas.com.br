@@ -92,6 +92,9 @@ a{color:inherit}
 .site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:var(--header-h)}
 .logo{display:inline-flex;align-items:center;gap:10px;font-family:var(--serif);font-size:1.05rem;color:var(--floresta);text-decoration:none}
 .logo__mark{width:34px;height:34px;border-radius:50%;border:1.5px dashed var(--musgo);display:grid;place-items:center;font:600 .55rem/1 var(--sans);color:var(--musgo)}
+.logo__img{display:block;width:48px;height:48px}
+.site-footer .logo__img{width:56px;height:56px;border-radius:50%;box-shadow:0 0 0 2px rgba(244,239,230,.35)}
+@media (max-width:599px){.site-header .logo__img{width:42px;height:42px}}
 .phone{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:8px 14px;border:1.5px solid var(--floresta);border-radius:var(--radius);color:var(--floresta);text-decoration:none;font-weight:600;transition:background-color .2s ease}
 .phone:hover{background:var(--branco)}
 .phone .icon{width:20px;height:20px}
