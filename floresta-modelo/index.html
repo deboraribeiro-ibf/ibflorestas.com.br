@@ -219,7 +219,7 @@
 
       <ul class="people">
         <li class="person reveal">
-          <div class="ph ph--portrait" role="img" aria-label="Foto real do profissional 1 em campo"><span class="ph__label" aria-hidden="true">FOTO REAL 4:5 (ou vídeo curto): profissional 1</span></div>
+          <picture class="person__photo"><source type="image/webp" srcset="assets/img/guia-1.webp"><img src="assets/img/guia-1.jpg" width="576" height="720" loading="lazy" decoding="async" alt="Engenheira da IBF que guia a visita, em meio às árvores de mogno africano"></picture>
           <h3 class="person__name"><span class="tbd">[Nome]</span></h3>
           <p class="person__role"><span class="tbd">[Cargo / área de atuação]</span></p>
           <p class="person__bio"><span class="tbd">[Formação, experiência e responsabilidade]</span></p>
@@ -251,10 +251,13 @@
   <!-- ===================== DOBRA 6 — DEPOIS DA VISITA ===================== -->
   <section class="section section--areia" id="depois-da-visita" aria-labelledby="d6-title">
     <div class="wrap">
-      <header class="sec-head reveal">
+      <div class="d6-top">
+  <header class="sec-head reveal">
         <h2 id="d6-title">Depois da visita: próximos passos</h2>
         <p class="lead">Após conhecer a Floresta Modelo, quem tiver interesse recebe materiais e informações adicionais para avaliar o modelo com mais profundidade. Para quem identificar alinhamento, também existe a possibilidade de conhecer as condições de participação no modelo.</p>
       </header>
+        <figure class="d6-fig reveal"><picture><source type="image/webp" srcset="assets/img/folha-600.webp 600w, assets/img/folha-1000.webp 1000w" sizes="(min-width:960px) 360px, 90vw"><img src="assets/img/folha-600.jpg" srcset="assets/img/folha-600.jpg 600w, assets/img/folha-1000.jpg 1000w" sizes="(min-width:960px) 360px, 90vw" width="1000" height="1111" loading="lazy" decoding="async" alt="Folhas novas de mogno africano, avermelhadas, contra o céu azul"></picture><figcaption>Folhas novas de mogno africano</figcaption></figure>
+      </div>
 
       <ol class="steps">
         <li class="step reveal"><span class="step__num" aria-hidden="true">1</span><h3>Visita guiada</h3><p>Conhecimento da operação, das práticas de manejo e da estrutura de gestão.</p></li>
