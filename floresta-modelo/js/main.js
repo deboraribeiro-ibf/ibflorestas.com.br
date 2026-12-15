@@ -104,6 +104,112 @@
   window.addEventListener("resize", requestFrame);
   requestFrame();
 
+  /* ---------------------------------------------------------
+     1c. Rolagem narrativa: progresso, atalhos, cena fixa, linha do tempo
+     --------------------------------------------------------- */
+  var bar = document.querySelector(".progress span");
+  var headerH = function () { return (header && header.offsetHeight) || 64; };
+  var wide = window.matchMedia("(min-width: 1024px)");
+
+  // Atalhos do cabeçalho: marca a seção visível
+  var navLinks = document.querySelectorAll("[data-nav]");
+  if (navLinks.length && hasIO) {
+    var navObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        navLinks.forEach(function (a) { a.classList.toggle("is-current", a.getAttribute("data-nav") === e.target.id); });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    navLinks.forEach(function (a) { var t = document.getElementById(a.getAttribute("data-nav")); if (t) navObs.observe(t); });
+  }
+
+  // Cena fixa em "O que você vai ver"
+  var cardsList = document.querySelector("#o-que-voce-vai-ver .cards");
+  var scene = null;
+  function buildScene() {
+    if (scene || !cardsList || reduce || !hasIO || !wide.matches) return;
+    var cards = Array.prototype.slice.call(cardsList.querySelectorAll(":scope > .card"));
+    var stage = document.createElement("div");
+    stage.className = "scene__stage"; stage.setAttribute("aria-hidden", "true");
+    var dots = document.createElement("div"); dots.className = "scene__dots";
+    var slides = cards.map(function (card, i) {
+      var fig = card.querySelector(".card__fig");
+      var slide = fig.cloneNode(true);
+      slide.className = "scene__slide" + (i === 0 ? " is-active" : "");
+      var img = slide.querySelector("img"); if (img) { img.loading = "eager"; img.alt = ""; }
+      stage.appendChild(slide);
+      var d = document.createElement("i"); if (i === 0) d.className = "is-active"; dots.appendChild(d);
+      return slide;
+    });
+    stage.appendChild(dots);
+    cardsList.insertBefore(stage, cardsList.firstChild);
+    cardsList.classList.add("scene");
+    cards[0].classList.add("is-active");
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var idx = cards.indexOf(e.target);
+        cards.forEach(function (c, i) { c.classList.toggle("is-active", i === idx); });
+        slides.forEach(function (sl, i) { sl.classList.toggle("is-active", i === idx); });
+        Array.prototype.forEach.call(dots.children, function (d, i) { d.classList.toggle("is-active", i === idx); });
+      });
+    }, { rootMargin: "-48% 0px -48% 0px" });
+    cards.forEach(function (c) { obs.observe(c); });
+    scene = { stage: stage, obs: obs, cards: cards };
+  }
+  function destroyScene() {
+    if (!scene) return;
+    scene.obs.disconnect(); scene.stage.remove();
+    scene.cards.forEach(function (c) { c.classList.remove("is-active"); });
+    cardsList.classList.remove("scene"); scene = null;
+  }
+
+  // Linha do tempo horizontal em "Depois da visita"
+  var hsec = document.getElementById("depois-da-visita");
+  var htrack = hsec && hsec.querySelector(".steps");
+  var hpin = hsec && hsec.querySelector(":scope > .wrap");
+  var hdist = 0, hon = false;
+  function setupH() {
+    var ok = hsec && htrack && !reduce && wide.matches && window.innerHeight >= 640;
+    if (!ok) {
+      if (hon) { hsec.classList.remove("hscroll"); hsec.style.height = ""; htrack.style.transform = ""; hon = false; }
+      return;
+    }
+    hsec.classList.add("hscroll"); hon = true;
+    htrack.style.transform = "";
+    var inner = hpin.clientWidth - parseFloat(getComputedStyle(hpin).paddingLeft) - parseFloat(getComputedStyle(hpin).paddingRight);
+    hdist = Math.max(0, htrack.scrollWidth - inner);
+    hsec.style.height = (hpin.offsetHeight + hdist) + "px";
+  }
+  function updateH() {
+    if (!hon) return;
+    var p = (-hsec.getBoundingClientRect().top + headerH()) / Math.max(1, hdist);
+    p = Math.min(1, Math.max(0, p));
+    htrack.style.transform = "translate3d(" + (-p * hdist).toFixed(1) + "px,0,0)";
+  }
+
+  // Um único cálculo por quadro para progresso e linha do tempo
+  var narrPending = false;
+  function narrFrame() {
+    narrPending = false;
+    if (bar) {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, window.scrollY / max) : 0).toFixed(4) + ")";
+    }
+    updateH();
+  }
+  function narrRequest() { if (!narrPending) { narrPending = true; requestAnimationFrame(narrFrame); } }
+  if (lenis) lenis.on("scroll", narrRequest);
+  window.addEventListener("scroll", narrRequest, { passive: true });
+  function layout() {
+    if (wide.matches && !reduce) buildScene(); else destroyScene();
+    setupH(); narrRequest();
+    if (lenis && lenis.resize) lenis.resize();
+  }
+  window.addEventListener("resize", function () { clearTimeout(layout._t); layout._t = setTimeout(layout, 150); });
+  window.addEventListener("load", layout);
+  layout();
+
   // Vídeos de fundo (hero, Dobra 2, faixa de Quem conduz): só carregam e tocam quando estão na tela
   var saveData = navigator.connection && navigator.connection.saveData;
   var bgVideos = document.querySelectorAll("video[data-bg]");
