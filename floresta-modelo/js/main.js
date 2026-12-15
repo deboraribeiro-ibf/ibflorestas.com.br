@@ -214,16 +214,45 @@
   var saveData = navigator.connection && navigator.connection.saveData;
   var bgVideos = document.querySelectorAll("video[data-bg]");
   if (bgVideos.length && !reduce && !saveData && hasIO) {
+    // iOS: "muted" e "playsinline" precisam estar nas propriedades, não só nos atributos
+    var bgVisible = [];
+    function playBg(v) {
+      v.muted = true; v.defaultMuted = true; v.playsInline = true; v.autoplay = true;
+      v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", "");
+      if (!v.getAttribute("src")) { v.src = v.getAttribute("data-bg"); v.load(); }
+      var p = v.play(); if (p && p.catch) p.catch(function () { armRetry(); });
+    }
+    // Se o celular recusar o play automático (ex.: modo de pouca energia), tenta de novo no primeiro toque ou rolagem
+    var retryArmed = false;
+    function armRetry() {
+      if (retryArmed) return; retryArmed = true;
+      var go = function () {
+        ["touchstart", "touchend", "click", "scroll"].forEach(function (ev) { window.removeEventListener(ev, go, true); });
+        retryArmed = false;
+        bgVisible.forEach(function (v) { if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } });
+      };
+      ["touchstart", "touchend", "click", "scroll"].forEach(function (ev) { window.addEventListener(ev, go, { capture: true, passive: true }); });
+    }
     var bgObs = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        var v = e.target;
+        var v = e.target, i = bgVisible.indexOf(v);
         if (e.isIntersecting) {
-          if (!v.getAttribute("src")) v.src = v.getAttribute("data-bg");
-          var p = v.play(); if (p && p.catch) p.catch(function () {});
-        } else if (!v.paused) { v.pause(); }
+          if (i < 0) bgVisible.push(v);
+          playBg(v);
+        } else {
+          if (i >= 0) bgVisible.splice(i, 1);
+          if (!v.paused) v.pause();
+        }
       });
     }, { rootMargin: "200px 0px" });
-    bgVideos.forEach(function (v) { bgObs.observe(v); });
+    bgVideos.forEach(function (v) {
+      bgObs.observe(v);
+      // se travar (rede lenta), retoma quando houver dados de novo
+      v.addEventListener("stalled", function () { if (bgVisible.indexOf(v) >= 0) { try { v.load(); v.play().catch(function () {}); } catch (_) {} } });
+    });
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) bgVisible.forEach(function (v) { if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } });
+    });
   }
 
   /* ---------------------------------------------------------
