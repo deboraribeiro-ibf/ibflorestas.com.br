@@ -378,3 +378,8 @@ html.lenis,html.lenis body{height:auto}
 .band::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg, rgba(30,18,13,.86) 0%, rgba(30,18,13,.62) 100%)}
 .band__icon{background:rgba(255,255,255,.06)}
 
+
+/* Hero: frase de posicionamento entre o título e o convite */
+.hero__lead{margin-top:18px;max-width:34ch;font-size:clamp(1.05rem, 1.6vw, 1.25rem);line-height:1.5;color:var(--tinta-2)}
+.hero__lead + .hero__sub{margin-top:14px}
+.js .hero__text.hero-in > :nth-child(4){animation-delay:.42s}
