@@ -280,10 +280,41 @@
      3. Vídeo do hero (carrega só no clique)
      --------------------------------------------------------- */
   var video = $("hero-video");
+  // Aceita links do YouTube em qualquer formato (youtu.be, watch?v=, embed/, shorts/)
+  function ytId(u) {
+    var m = String(u).match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/);
+    return m ? m[1] : null;
+  }
+  function ytEmbed(id, auto) {
+    var q = "autoplay=1&playsinline=1&rel=0&modestbranding=1&loop=1&playlist=" + id + (auto ? "&mute=1" : "");
+    var el = document.createElement("iframe");
+    el.src = "https://www.youtube-nocookie.com/embed/" + id + "?" + q;
+    el.title = "Vídeo de apresentação da Floresta Modelo";
+    el.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    el.allowFullscreen = true;
+    el.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+    return el;
+  }
   if (video) {
-    video.querySelector(".video__play").addEventListener("click", function () {
-      var src = (CFG.videoEmbedUrl || "").trim();
-      if (!src) {
+    var vsrc = (CFG.videoEmbedUrl || "").trim(), vid = ytId(vsrc), started = false;
+    function startVideo(auto) {
+      if (started) return; started = true;
+      var el;
+      if (vid) {
+        // a capa fica por baixo até o YouTube carregar, sem piscar preto
+        el = ytEmbed(vid, auto);
+        el.className = "video__frame";
+        el.addEventListener("load", function () { video.classList.add("is-playing"); });
+        video.appendChild(el);
+        var btn = video.querySelector(".video__play"); if (btn) btn.remove();
+      } else if (/\.(mp4|webm)(\?|$)/i.test(vsrc)) {
+        el = document.createElement("video");
+        el.src = vsrc; el.controls = true; el.autoplay = true; el.playsInline = true;
+        el.poster = "assets/img/video-poster.jpg";
+        el.setAttribute("aria-label", "Vídeo de apresentação da Floresta Modelo");
+        video.innerHTML = ""; video.appendChild(el);
+      } else {
+        started = false;
         if (!video.querySelector(".video__msg")) {
           var m = document.createElement("p");
           m.className = "video__msg"; m.setAttribute("role", "status");
@@ -292,22 +323,16 @@
         }
         return;
       }
-      var el;
-      if (/\.(mp4|webm)(\?|$)/i.test(src)) {
-        el = document.createElement("video");
-        el.src = src; el.controls = true; el.autoplay = true; el.playsInline = true;
-        el.poster = "assets/img/video-poster.jpg";
-        el.setAttribute("aria-label", "Vídeo do diretor apresentando a Floresta Modelo");
-      } else {
-        el = document.createElement("iframe");
-        el.src = src + (src.indexOf("?") > -1 ? "&" : "?") + "autoplay=1&rel=0";
-        el.title = "Vídeo do diretor apresentando a Floresta Modelo";
-        el.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-        el.allowFullscreen = true;
-      }
-      video.innerHTML = ""; video.appendChild(el);
-      track("video_play");
-    });
+      track(auto ? "video_autoplay" : "video_play");
+    }
+    var playBtn = video.querySelector(".video__play");
+    if (playBtn) playBtn.addEventListener("click", function () { startVideo(false); });
+    // YouTube: começa sozinho, sem som, assim que a página abre
+    // (quem pediu "menos movimento" ou "economia de dados" continua com o clique)
+    if (vid && !reduce && !(navigator.connection && navigator.connection.saveData)) {
+      if (document.readyState === "complete") startVideo(true);
+      else window.addEventListener("load", function () { startVideo(true); });
+    }
   }
 
   /* ---------------------------------------------------------
