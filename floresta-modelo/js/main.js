@@ -343,8 +343,12 @@
      3b. Links de WhatsApp montados a partir do config.js
      --------------------------------------------------------- */
   if (CFG.whatsappNumber) {
+    // mensagem leva a origem da campanha (fonte / campanha), para as SDRs atribuírem o lead
+    var qs = new URLSearchParams(location.search);
+    var origemWa = [qs.get("utm_source"), qs.get("utm_campaign")].filter(Boolean).join(" / ");
+    var waMsg = (CFG.whatsappMessage || "") + (origemWa ? "\n(Origem: " + origemWa + ")" : "");
     var waHref = "https://wa.me/" + String(CFG.whatsappNumber).replace(/\D/g, "") +
-      (CFG.whatsappMessage ? "?text=" + encodeURIComponent(CFG.whatsappMessage) : "");
+      (waMsg ? "?text=" + encodeURIComponent(waMsg) : "");
     document.querySelectorAll("[data-wa]").forEach(function (a) { a.href = waHref; });
   }
 
