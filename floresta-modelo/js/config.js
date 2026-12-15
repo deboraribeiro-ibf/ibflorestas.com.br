@@ -14,6 +14,10 @@ window.FM_CONFIG = {
      Vazio = modo de teste: simula o sucesso sem enviar dados. */
   formEndpoint: "",
 
+  /* WhatsApp dos botões de agendamento (só números, com 55 + DDD) e mensagem inicial */
+  whatsappNumber: "554391007361",
+  whatsappMessage: "Olá! Gostaria de agendar uma visita à Floresta Modelo.",
+
   /* Limite de visitantes por pedido */
   maxVisitors: 10
 };

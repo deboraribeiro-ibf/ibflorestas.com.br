@@ -84,6 +84,9 @@ a{color:inherit}
 .btn:active{transform:none}
 .btn[disabled]{opacity:.7;cursor:progress;transform:none}
 .btn--block{width:100%}
+.btn{gap:10px}
+.icon--wa{width:22px;height:22px;stroke-width:1.6}
+.footer-links a,.site-footer p a{color:var(--areia);text-underline-offset:4px}
 .cta-row{margin-top:clamp(36px, 6vw, 52px);display:flex;justify-content:center}
 @media (max-width:599px){.cta-row .btn{width:100%}}
 

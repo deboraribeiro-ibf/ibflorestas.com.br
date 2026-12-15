@@ -48,7 +48,7 @@
     if (window.fbq) {
       try {
         if (event === "lead") window.fbq("track", "Lead");
-        else if (event === "phone_click") window.fbq("track", "Contact");
+        else if (event === "phone_click" || event === "whatsapp_click") window.fbq("track", "Contact");
         else window.fbq("trackCustom", event, data);
       } catch (e) {}
     }
@@ -104,6 +104,15 @@
   }
 
   /* ---------------------------------------------------------
+     3b. Links de WhatsApp montados a partir do config.js
+     --------------------------------------------------------- */
+  if (CFG.whatsappNumber) {
+    var waHref = "https://wa.me/" + String(CFG.whatsappNumber).replace(/\D/g, "") +
+      (CFG.whatsappMessage ? "?text=" + encodeURIComponent(CFG.whatsappMessage) : "");
+    document.querySelectorAll("[data-wa]").forEach(function (a) { a.href = waHref; });
+  }
+
+  /* ---------------------------------------------------------
      4. Cliques em CTAs e no telefone
      --------------------------------------------------------- */
   document.addEventListener("click", function (e) {
@@ -111,6 +120,7 @@
     if (cta) {
       var section = cta.closest("section");
       track("cta_click", { cta: cta.getAttribute("data-cta"), secao: section ? section.id || "" : "fixo" });
+      if (cta.hasAttribute("data-wa")) track("whatsapp_click", { cta: cta.getAttribute("data-cta") });
       var focusId = cta.getAttribute("data-focus");
       if (focusId) setTimeout(function () { var f = $(focusId); if (f) f.focus({ preventScroll: true }); }, reduce ? 0 : 650);
       return;
