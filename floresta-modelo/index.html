@@ -300,71 +300,26 @@
       </header>
 
       <div class="form-card reveal">
-        <form id="visit-form" novalidate>
-          <!-- Rastreamento (preenchido automaticamente) -->
-          <input type="hidden" name="utm_source" data-track-field="utm_source">
-          <input type="hidden" name="utm_medium" data-track-field="utm_medium">
-          <input type="hidden" name="utm_campaign" data-track-field="utm_campaign">
-          <input type="hidden" name="utm_content" data-track-field="utm_content">
-          <input type="hidden" name="utm_term" data-track-field="utm_term">
-          <input type="hidden" name="ad_id" data-track-field="ad_id">
-          <input type="hidden" name="gclid" data-track-field="gclid">
-          <input type="hidden" name="fbclid" data-track-field="fbclid">
-          <input type="hidden" name="page_url" data-track-field="page_url">
-          <input type="hidden" name="referrer" data-track-field="referrer">
-
-          <div class="form-grid">
-            <div class="f f--full">
-              <label for="f-nome">Nome completo <span class="req" aria-hidden="true">*</span></label>
-              <input type="text" id="f-nome" name="nome" autocomplete="name" required aria-describedby="e-nome">
-              <p class="f__err" id="e-nome" aria-live="polite"></p>
-            </div>
-            <div class="f">
-              <label for="f-whatsapp">WhatsApp <span class="req" aria-hidden="true">*</span></label>
-              <input type="tel" id="f-whatsapp" name="whatsapp" inputmode="numeric" autocomplete="tel-national" placeholder="(00) 00000-0000" maxlength="15" required aria-describedby="e-whatsapp">
-              <p class="f__err" id="e-whatsapp" aria-live="polite"></p>
-            </div>
-            <div class="f">
-              <label for="f-email">E-mail <span class="req" aria-hidden="true">*</span></label>
-              <input type="email" id="f-email" name="email" autocomplete="email" placeholder="nome@email.com" required aria-describedby="e-email">
-              <p class="f__err" id="e-email" aria-live="polite"></p>
-            </div>
-            <div class="f">
-              <label for="f-cidade">Cidade/UF <span class="req" aria-hidden="true">*</span></label>
-              <input type="text" id="f-cidade" name="cidade_uf" autocomplete="address-level2" placeholder="Ex.: Goiânia/GO" required aria-describedby="e-cidade">
-              <p class="f__err" id="e-cidade" aria-live="polite"></p>
-            </div>
-            <div class="f">
-              <label for="f-data">Data preferida <span class="req" aria-hidden="true">*</span></label>
-              <input type="date" id="f-data" name="data_preferida" required aria-describedby="e-data">
-              <p class="f__err" id="e-data" aria-live="polite"></p>
-            </div>
-            <div class="f f--full">
-              <label for="f-visitantes">Número de visitantes <span class="req" aria-hidden="true">*</span></label>
-              <input type="number" id="f-visitantes" name="visitantes" inputmode="numeric" min="1" max="10" step="1" value="1" required aria-describedby="e-visitantes">
-              <p class="f__err" id="e-visitantes" aria-live="polite"></p>
-            </div>
-            <fieldset class="f f--full" id="fs-conhece" aria-describedby="e-conhece">
-              <legend>Já conhece o modelo de aquisição de terra com floresta? <span class="req" aria-hidden="true">*</span></legend>
-              <div class="radios">
-                <label class="radio"><input type="radio" name="conhece_modelo" value="sim" required> Sim</label>
-                <label class="radio"><input type="radio" name="conhece_modelo" value="nao"> Não</label>
-              </div>
-              <p class="f__err" id="e-conhece" aria-live="polite"></p>
-            </fieldset>
+        <!-- Formulário do RD Station (código de incorporação do RD) -->
+        <div id="rd-form-wrap" class="rd-form">
+          <div role="main" id="floresta-modelo-b69c53963eff9d66090d"></div>
+          <!-- Se o RD não carregar (bloqueador, rede), o WhatsApp aparece no lugar -->
+          <div class="rd-fallback" id="rd-fallback" hidden>
+            <p>Não foi possível carregar o formulário agora. Fale com a nossa equipe pelo WhatsApp para agendar a sua visita.</p>
+            <a class="btn btn--block" href="https://wa.me/554391007361" target="_blank" rel="noopener" data-wa data-cta="formulario_fallback_whatsapp"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> Agendar pelo WhatsApp</a>
           </div>
-
-          <p class="f__err f__err--form" id="e-form" role="alert"></p>
-          <button class="btn btn--block" type="submit" id="submit-btn"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> Enviar pedido pelo WhatsApp</button>
-          <p class="form-legal">Ao enviar, você concorda em receber contato sobre a visita e informações relacionadas ao modelo. Seus dados serão utilizados conforme a <a href="https://ibflorestas.com.br/politica-de-privacidade" target="_blank" rel="noopener">política de privacidade</a>.</p>
-        </form>
-
-        <div class="success" id="form-success" role="status" tabindex="-1" hidden>
-          <span class="success__icon" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
-          <p class="success__title">Falta só um toque.</p>
-          <p>Abrimos o seu WhatsApp com os dados do pedido já preenchidos. Toque em enviar para concluir. Nossa equipe responde por lá para confirmar a data e orientar sobre a logística da visita.</p>
-          <p><a class="btn" id="form-wa-again" href="#" target="_blank" rel="noopener" data-cta="formulario_whatsapp_novamente">Abrir o WhatsApp novamente</a></p>
         </div>
+        <script src="https://d335luupugsy2.cloudfront.net/js/rdstation-forms/stable/rdstation-forms.min.js"></script>
+        <script>
+          (function () {
+            var ok = false;
+            try { new RDStationForms('floresta-modelo-b69c53963eff9d66090d', 'UA-8937815-4').createForm(); ok = true; } catch (e) {}
+            setTimeout(function () {
+              var box = document.getElementById('floresta-modelo-b69c53963eff9d66090d');
+              if (!ok || !box || !box.children.length) document.getElementById('rd-fallback').hidden = false;
+            }, 6000);
+          })();
+        </script>
       </div>
     </div>
   </section>

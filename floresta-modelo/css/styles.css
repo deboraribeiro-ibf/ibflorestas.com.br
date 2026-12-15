@@ -490,3 +490,48 @@ html.lenis,html.lenis body{height:auto}
 .footer-addr strong{color:var(--areia);font-weight:600}
 .site-footer .footer-grid p{margin:0 0 8px}
 .footer-note{color:rgba(255,255,255,.6);font-size:.8rem}
+
+/* =========================================================
+   Formulário do RD Station com o visual da LP
+   (regras pelo elemento, para valer qualquer que seja a classe gerada pelo RD)
+   ========================================================= */
+.rd-form{font:400 1rem/1.6 var(--sans);color:var(--tinta)}
+.rd-form section,.rd-form .bricks--section,.rd-form .bricks--column,.rd-form .bricks--row,
+.rd-form [class*="bricks--component"]:not(button),.rd-form form{
+  background:transparent!important;padding:0!important;margin:0!important;max-width:none!important;width:100%!important;
+  border:0!important;box-shadow:none!important;min-height:0!important}
+.rd-form form{display:grid!important;gap:18px!important}
+@media (min-width:640px){
+  .rd-form .bricks-form__fieldset{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px!important}
+  .rd-form .bricks-form__field:has(input[type=radio]),.rd-form .bricks-form__field:has(input[type=checkbox]),
+  .rd-form .bricks-form__field:has(textarea),.rd-form .bricks-form__field:first-child{grid-column:1 / -1}
+}
+.rd-form .bricks-form__fieldset{display:grid;gap:18px}
+.rd-form .bricks-form__field{display:flex!important;flex-direction:column;gap:6px;margin:0!important;padding:0!important;width:auto!important;min-width:0}
+.rd-form label,.rd-form legend,.rd-form .bricks-form__label{
+  font:600 .92rem/1.4 var(--sans)!important;color:var(--tinta)!important;text-align:left!important;padding:0!important;margin:0!important}
+.rd-form input[type=text],.rd-form input[type=email],.rd-form input[type=tel],.rd-form input[type=number],
+.rd-form input[type=date],.rd-form input[type=url],.rd-form select,.rd-form textarea{
+  width:100%!important;min-height:50px!important;height:auto!important;padding:12px 14px!important;
+  font:400 1rem/1.3 var(--sans)!important;color:var(--tinta)!important;background:var(--branco)!important;
+  border:1px solid rgba(35,39,42,.28)!important;border-radius:var(--radius)!important;box-shadow:none!important;
+  transition:border-color .2s ease, box-shadow .2s ease;-webkit-appearance:none;appearance:none}
+.rd-form textarea{min-height:110px!important}
+.rd-form select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2323272A' stroke-width='1.5'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 14px center!important;background-size:12px!important;padding-right:38px!important}
+.rd-form input::placeholder,.rd-form textarea::placeholder{color:#7C807C!important}
+.rd-form input:focus,.rd-form select:focus,.rd-form textarea:focus{outline:none!important;border-color:var(--musgo)!important;box-shadow:0 0 0 3px rgba(91,107,58,.28)!important}
+.rd-form input.error,.rd-form select.error,.rd-form textarea.error{border-color:var(--erro)!important;box-shadow:0 0 0 1px var(--erro)!important}
+.rd-form label.error,.rd-form .error-message,.rd-form .bricks-form__field__error{font:500 .85rem/1.4 var(--sans)!important;color:var(--erro)!important}
+.rd-form input[type=radio],.rd-form input[type=checkbox]{width:18px!important;height:18px!important;min-height:0!important;margin:0 8px 0 0!important;accent-color:var(--musgo);vertical-align:middle}
+.rd-form .radio-options label,.rd-form .checkbox label{font-weight:500!important;display:inline-flex!important;align-items:center;margin:4px 16px 4px 0!important}
+.rd-form button,.rd-form input[type=submit],.rd-form .bricks--component-button{
+  display:flex!important;width:100%!important;align-items:center;justify-content:center;min-height:52px!important;height:auto!important;
+  margin:6px 0 0!important;padding:14px 28px!important;font:600 1rem/1.2 var(--sans)!important;color:var(--branco)!important;
+  background:var(--ambar)!important;border:0!important;border-radius:var(--radius)!important;box-shadow:none!important;cursor:pointer;
+  text-transform:none!important;letter-spacing:0!important;transition:background-color .2s ease, transform .2s ease, box-shadow .2s ease}
+.rd-form button:hover,.rd-form input[type=submit]:hover{background:var(--ambar-hover)!important;transform:translateY(-1px);box-shadow:0 6px 18px -8px rgba(169,79,46,.55)!important}
+.rd-form a{color:var(--musgo)!important;font-weight:500}
+.rd-form p,.rd-form .bricks--component-text{font-size:.85rem;color:var(--tinta-2)}
+.rd-fallback{text-align:center}
+.rd-fallback p{margin:0 0 16px;color:var(--tinta-2)}
+.rd-form .rd-fallback .btn{color:var(--branco)!important}
