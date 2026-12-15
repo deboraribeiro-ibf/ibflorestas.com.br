@@ -396,19 +396,27 @@ html.lenis,html.lenis body{height:auto}
 @media (max-width:599px){.social__num{display:none}.social__link--tel{width:38px;padding:0;justify-content:center}}
 
 /* =========================================================
-   HERO: camadas de cor (campo verde, faixa de madeira, cartão escuro)
+   HERO: foto das folhas de mogno ao fundo, camadas e detalhes em vermelho
    ========================================================= */
-.hero{position:relative;isolation:isolate;overflow:hidden}
-.hero__field{position:absolute;z-index:-1;background:var(--floresta);right:0;bottom:0;left:0;height:42%}
-.hero__field::after{content:"";position:absolute;left:0;top:0;width:96px;height:4px;background:#98BD11}
-@media (min-width:960px){.hero__field{left:auto;top:0;height:auto;width:38%}.hero__field::after{left:auto;right:0}}
+:root{--vermelho:#B50404}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#1E120D;color:#FCEFE3;--focus:#FCEFE3}
+.hero__bg{position:absolute;inset:0;z-index:-2}
+.hero__bg img{width:100%;height:100%;object-fit:cover;object-position:60% 40%}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(90deg, rgba(30,18,13,.93) 0%, rgba(30,18,13,.78) 42%, rgba(30,18,13,.30) 100%)}
+@media (max-width:959px){.hero::before{background:linear-gradient(180deg, rgba(30,18,13,.88) 0%, rgba(30,18,13,.80) 55%, rgba(30,18,13,.55) 100%)}}
 
+.hero h1{color:#FCEFE3}
 .hero__titlebox{position:relative;isolation:isolate}
-.hero__titlebox::before{content:"";position:absolute;z-index:-1;left:-28px;right:12%;top:42%;bottom:-38px;background:#E8C8B0;border-radius:2px}
+.hero__titlebox::before{content:"";position:absolute;z-index:-1;left:-28px;right:12%;top:42%;bottom:-38px;
+  background:rgba(232,200,176,.14);border:1px solid rgba(232,200,176,.22);border-radius:2px;backdrop-filter:blur(3px)}
+.hero__titlebox::after{content:"";position:absolute;left:0;bottom:-14px;width:64px;height:3px;background:var(--vermelho)}
 @media (max-width:599px){.hero__titlebox::before{left:-20px;right:6%;bottom:-34px}}
 
 .hero__lead{position:relative;margin-top:12px;margin-left:clamp(16px, 3vw, 36px);max-width:30ch;padding:18px 22px 18px 24px;
-  background:#1E120D;color:#FCEFE3;border-left:4px solid #98BD11;border-radius:2px;box-shadow:0 18px 40px -22px rgba(30,18,13,.6)}
+  background:#1E120D;color:#FCEFE3;border-left:4px solid var(--vermelho);border-radius:2px;box-shadow:0 18px 40px -20px rgba(0,0,0,.7)}
 .hero__lead + .hero__sub{margin-top:20px}
-.hero__sub{color:#9A6040}
-.hero .video{box-shadow:0 34px 70px -28px rgba(0,0,0,.55)}
+.hero__sub{color:#E8C8B0}
+.hero .seal{color:#FCEFE3;background:rgba(252,239,227,.08);border-color:rgba(252,239,227,.3)}
+.hero .seal .icon{color:#E8C8B0}
+.hero .video{box-shadow:0 34px 70px -24px rgba(0,0,0,.75)}

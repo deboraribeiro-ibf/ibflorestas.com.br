@@ -96,7 +96,12 @@
 
   <!-- ===================== DOBRA 1 — HERO ===================== -->
   <section class="hero" id="hero" aria-labelledby="hero-title">
-    <div class="hero__field" aria-hidden="true"></div>
+    <picture class="hero__bg" aria-hidden="true">
+      <source media="(max-width:959px)" type="image/webp" srcset="assets/img/hero-folha-m.webp">
+      <source media="(max-width:959px)" srcset="assets/img/hero-folha-m.jpg">
+      <source type="image/webp" srcset="assets/img/hero-folha-d.webp">
+      <img src="assets/img/hero-folha-d.jpg" alt="" width="1080" height="608" fetchpriority="high" decoding="async">
+    </picture>
     <div class="wrap hero__grid">
       <div class="hero__text hero-in">
         <div class="hero__titlebox"><h1 id="hero-title">Mogno africano para o mercado specialty</h1></div>
