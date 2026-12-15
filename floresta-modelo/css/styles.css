@@ -408,10 +408,7 @@ html.lenis,html.lenis body{height:auto}
 
 .hero h1{color:#FCEFE3}
 .hero__titlebox{position:relative;isolation:isolate}
-.hero__titlebox::before{content:"";position:absolute;z-index:-1;left:-28px;right:12%;top:42%;bottom:-38px;
-  background:rgba(232,200,176,.14);border:1px solid rgba(232,200,176,.22);border-radius:2px;backdrop-filter:blur(3px)}
 .hero__titlebox::after{content:"";position:absolute;left:0;bottom:-14px;width:64px;height:3px;background:var(--vermelho)}
-@media (max-width:599px){.hero__titlebox::before{left:-20px;right:6%;bottom:-34px}}
 
 .hero__lead{position:relative;margin-top:12px;margin-left:clamp(16px, 3vw, 36px);max-width:30ch;padding:18px 22px 18px 24px;
   background:#1E120D;color:#FCEFE3;border-left:4px solid var(--vermelho);border-radius:2px;box-shadow:0 18px 40px -20px rgba(0,0,0,.7)}
@@ -423,4 +420,3 @@ html.lenis,html.lenis body{height:auto}
 
 /* Hero: convite à visita em destaque, sobre um retângulo branco */
 .hero .hero__sub{display:inline-block;background:#FFFFFF;color:#1E120D;padding:10px 18px 11px;border-radius:2px;box-shadow:0 14px 30px -18px rgba(0,0,0,.6)}
-.hero .hero__sub + .seal{display:flex;width:max-content}
