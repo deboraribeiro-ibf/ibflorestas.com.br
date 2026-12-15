@@ -1,5 +1,5 @@
 /* =========================================================
-   Floresta Modelo — comportamento da página
+   Polo Florestal — comportamento da página
    ========================================================= */
 (function () {
   "use strict";
@@ -104,18 +104,20 @@
   window.addEventListener("resize", requestFrame);
   requestFrame();
 
-  // Vídeo de fundo da Dobra 2: só carrega e toca quando está na tela
-  var bg = document.querySelector(".panorama__video");
+  // Vídeos de fundo (hero, Dobra 2, faixa de Quem conduz): só carregam e tocam quando estão na tela
   var saveData = navigator.connection && navigator.connection.saveData;
-  if (bg && !reduce && !saveData && hasIO) {
-    new IntersectionObserver(function (entries) {
+  var bgVideos = document.querySelectorAll("video[data-bg]");
+  if (bgVideos.length && !reduce && !saveData && hasIO) {
+    var bgObs = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
+        var v = e.target;
         if (e.isIntersecting) {
-          if (!bg.src) bg.src = bg.getAttribute("data-src");
-          var p = bg.play(); if (p && p.catch) p.catch(function () {});
-        } else if (!bg.paused) { bg.pause(); }
+          if (!v.getAttribute("src")) v.src = v.getAttribute("data-bg");
+          var p = v.play(); if (p && p.catch) p.catch(function () {});
+        } else if (!v.paused) { v.pause(); }
       });
-    }, { rootMargin: "200px 0px" }).observe(bg);
+    }, { rootMargin: "200px 0px" });
+    bgVideos.forEach(function (v) { bgObs.observe(v); });
   }
 
   /* ---------------------------------------------------------
@@ -154,11 +156,11 @@
         el = document.createElement("video");
         el.src = src; el.controls = true; el.autoplay = true; el.playsInline = true;
         el.poster = "assets/img/video-poster.jpg";
-        el.setAttribute("aria-label", "Vídeo do diretor apresentando a Floresta Modelo");
+        el.setAttribute("aria-label", "Vídeo do diretor apresentando o Polo Florestal");
       } else {
         el = document.createElement("iframe");
         el.src = src + (src.indexOf("?") > -1 ? "&" : "?") + "autoplay=1&rel=0";
-        el.title = "Vídeo do diretor apresentando a Floresta Modelo";
+        el.title = "Vídeo do diretor apresentando o Polo Florestal";
         el.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
         el.allowFullscreen = true;
       }

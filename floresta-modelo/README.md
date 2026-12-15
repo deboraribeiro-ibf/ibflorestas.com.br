@@ -1,6 +1,6 @@
-# LP Floresta Modelo
+# LP Polo Florestal
 
-Landing page da Floresta Modelo (visita guiada ao polo de mogno africano), em HTML, CSS e JavaScript puros, sem dependências.
+Landing page do Polo Florestal (visita guiada ao polo de mogno africano), em HTML, CSS e JavaScript puros, sem dependências.
 
 ## Estrutura
 

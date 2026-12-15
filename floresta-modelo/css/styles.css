@@ -1,5 +1,5 @@
 /* =========================================================
-   Floresta Modelo — Landing page
+   Polo Florestal — Landing page
    Mobile-first · sem dependências
    ========================================================= */
 
@@ -367,3 +367,28 @@ html.lenis,html.lenis body{height:auto}
   .js .step::before,.js .step__num{transform:none}
   .panorama__media{inset:0}
 }
+
+/* =========================================================
+   FUNDOS EM MOVIMENTO (hero e faixa de Quem conduz)
+   ========================================================= */
+.bgv{position:absolute;inset:0;z-index:-2;overflow:hidden;will-change:transform}
+.bgv video{width:100%;height:100%;object-fit:cover;display:block}
+
+/* Hero escuro sobre o loop "o Polo visto do alto" */
+.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--floresta);color:#fff}
+.hero .bgv{inset:-6% 0}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(90deg, rgba(12,55,51,.92) 0%, rgba(12,55,51,.74) 45%, rgba(12,55,51,.48) 100%)}
+@media (max-width:959px){.hero::before{background:linear-gradient(180deg, rgba(12,55,51,.9) 0%, rgba(12,55,51,.72) 55%, rgba(12,55,51,.6) 100%)}}
+.hero h1{color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.25)}
+.hero__sub{color:#E8C8B0}
+.hero .seal{color:#fff;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.35);backdrop-filter:blur(4px)}
+.hero{--focus:#fff}
+.hero .video{box-shadow:0 30px 70px -25px rgba(0,0,0,.6)}
+
+/* Faixa de Quem conduz sobre o loop "mãos no campo" */
+.band{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(220px, 32vw, 340px);background:var(--cafe-escuro)}
+.band::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg, rgba(30,18,13,.86) 0%, rgba(30,18,13,.62) 100%)}
+.band__icon{background:rgba(255,255,255,.06)}
+
+@media (prefers-reduced-motion:reduce){.hero .bgv{inset:0}}
