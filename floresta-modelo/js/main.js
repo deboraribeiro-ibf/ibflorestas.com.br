@@ -216,7 +216,7 @@
   if (window.matchMedia("(max-width: 699px)").matches) {
     Array.prototype.forEach.call(bgVideos, function (v) { var pm = v.getAttribute("data-poster-m"); if (pm) v.setAttribute("poster", pm); });
   }
-  if (bgVideos.length && !reduce && !saveData && hasIO) {
+  if (bgVideos.length && hasIO) {
     // iOS: "muted" e "playsinline" precisam estar nas propriedades, não só nos atributos
     var bgVisible = [];
     function playBg(v) {
@@ -230,14 +230,18 @@
     }
     // Se o celular recusar o play automático (ex.: modo de pouca energia), tenta de novo no primeiro toque ou rolagem
     var retryArmed = false;
+    var GESTOS = ["touchend", "click", "keydown"];
+    function retry() {
+      var pend = bgVisible.filter(function (v) { return v.paused; });
+      pend.forEach(function (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); });
+      if (!pend.length) {
+        GESTOS.forEach(function (ev) { window.removeEventListener(ev, retry, true); });
+        retryArmed = false;
+      }
+    }
     function armRetry() {
       if (retryArmed) return; retryArmed = true;
-      var go = function () {
-        ["touchstart", "touchend", "click", "scroll"].forEach(function (ev) { window.removeEventListener(ev, go, true); });
-        retryArmed = false;
-        bgVisible.forEach(function (v) { if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } });
-      };
-      ["touchstart", "touchend", "click", "scroll"].forEach(function (ev) { window.addEventListener(ev, go, { capture: true, passive: true }); });
+      GESTOS.forEach(function (ev) { window.addEventListener(ev, retry, { capture: true, passive: true }); });
     }
     var bgObs = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
@@ -329,7 +333,7 @@
     if (playBtn) playBtn.addEventListener("click", function () { startVideo(false); });
     // YouTube: começa sozinho, sem som, assim que a página abre
     // (quem pediu "menos movimento" ou "economia de dados" continua com o clique)
-    if (vid && !reduce && !(navigator.connection && navigator.connection.saveData)) {
+    if (vid) {
       if (document.readyState === "complete") startVideo(true);
       else window.addEventListener("load", function () { startVideo(true); });
     }
