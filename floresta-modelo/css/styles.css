@@ -1,0 +1,394 @@
+/* =========================================================
+   Floresta Modelo — Landing page
+   Mobile-first · sem dependências
+   ========================================================= */
+
+/* ---------- Tokens ---------- */
+:root{
+  /* Paleta terrosa (briefing visual "A evidência está no campo") */
+  --floresta:#0C3733;     /* verde floresta profundo, do logo IBF: base de autoridade */
+  --floresta-2:#1E2221;   /* grafite escuro: rodapé */
+  --musgo:#5B6B3A;        /* verde oliva / folha: ícones e apoios */
+  --mogno:#6E4B33;        /* marrom terra / café: rótulos e detalhes */
+  --cafe-escuro:#3B2D23;  /* faixa de reforço */
+  --areia:#FFFFFF;        /* fundo claro: branco limpo (sem bege) */
+  --areia-2:#F0F2EF;      /* cinza-claro neutro para alternar seções */
+  --branco:#FFFFFF;
+  --ambar:#A94F2E;        /* terracota discreta: único acento, só nos CTAs */
+  --ambar-hover:#934226;
+  --tinta:#23272A;        /* preto suave / grafite: tipografia */
+  --tinta-2:#555B58;
+  --linha:rgba(35,39,42,.14);
+  --linha-clara:rgba(255,255,255,.18);
+  --erro:#8E1B1B;
+  --focus:#23272A;
+
+  --serif:"Fraunces", Georgia, "Times New Roman", serif;
+  --sans:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  --max:1200px;
+  --gutter:clamp(20px, 5vw, 48px);
+  --sec-y:clamp(64px, 10vw, 120px);
+  --header-h:64px;
+  --radius:6px;
+}
+
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--header-h) + 12px)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;font-family:var(--sans);font-size:1rem;line-height:1.6;color:var(--tinta);background:var(--branco);-webkit-font-smoothing:antialiased}
+img,video,iframe,svg{display:block;max-width:100%}
+img{height:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.15;letter-spacing:-.01em;margin:0;color:var(--tinta)}
+h2{font-size:clamp(1.7rem, 3.4vw, 2.5rem)}
+h3{font-size:1.2rem}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:2px}
+.on-dark{--focus:var(--areia)}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--floresta);color:var(--areia);padding:10px 14px;border-radius:var(--radius);text-decoration:none;font-weight:600}
+.skip:focus{top:12px}
+
+.wrap{width:100%;max-width:calc(var(--max) + 2*var(--gutter));margin-inline:auto;padding-inline:var(--gutter)}
+.section{padding-block:var(--sec-y)}
+.section--white{background:var(--branco)}
+.section--areia{background:var(--areia-2)}
+.section--areia-2{background:var(--areia-2)}
+.section--dark{background:var(--floresta);color:var(--areia)}
+.section--dark h2{color:var(--branco)}
+
+.sec-head{max-width:760px;margin-bottom:clamp(36px, 6vw, 60px)}
+.sec-head--center{margin-inline:auto;text-align:center}
+.lead{font-size:clamp(1.02rem, 1.5vw, 1.15rem);color:var(--tinta-2);margin-top:18px;max-width:66ch}
+.sec-head--center .lead{margin-inline:auto}
+.section--dark .lead{color:rgba(255,255,255,.86)}
+
+.icon{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* Conteúdo pendente */
+.tbd{background:rgba(110,75,51,.10);color:var(--mogno);padding:.05em .35em;border-radius:3px;border:1px dashed rgba(110,75,51,.45);font-weight:500}
+.on-dark .tbd{background:rgba(255,255,255,.08);color:#E8DCC6;border-color:rgba(255,255,255,.35)}
+
+/* Placeholders de imagem (remover quando as fotos entrarem) */
+.ph{position:relative;aspect-ratio:var(--ar, 4/3);width:100%;overflow:hidden;
+  background:repeating-linear-gradient(135deg, rgba(35,39,42,.05) 0 12px, transparent 12px 24px), var(--areia-2);
+  display:flex;align-items:flex-end;padding:12px}
+.ph--portrait{--ar:4/5;border-radius:var(--radius)}
+.ph__label{font-size:.7rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;line-height:1.35;background:rgba(255,255,255,.92);color:var(--floresta);padding:5px 8px;border-radius:3px}
+
+/* ---------- Botões ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 28px;
+  font:600 1rem/1.2 var(--sans);text-decoration:none;cursor:pointer;text-align:center;
+  background:var(--ambar);color:var(--branco);border:0;border-radius:var(--radius);
+  transition:background-color .2s ease, transform .2s ease, box-shadow .2s ease}
+.btn:hover{background:var(--ambar-hover);transform:translateY(-1px);box-shadow:0 6px 18px -8px rgba(169,79,46,.55)}
+.btn:active{transform:none}
+.btn[disabled]{opacity:.7;cursor:progress;transform:none}
+.btn--block{width:100%}
+.btn{gap:10px}
+.icon--wa{width:22px;height:22px;stroke-width:1.6}
+.footer-links a,.site-footer p a{color:var(--areia);text-underline-offset:4px}
+.cta-row{margin-top:clamp(36px, 6vw, 52px);display:flex;justify-content:center}
+@media (max-width:599px){.cta-row .btn{width:100%}}
+
+/* ---------- Cabeçalho fixo ---------- */
+.site-header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.97);border-bottom:1px solid var(--linha);backdrop-filter:saturate(1.2) blur(6px)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:var(--header-h)}
+.logo{display:inline-flex;align-items:center;gap:10px;font-family:var(--serif);font-size:1.05rem;color:var(--floresta);text-decoration:none}
+.logo__mark{width:34px;height:34px;border-radius:50%;border:1.5px dashed var(--musgo);display:grid;place-items:center;font:600 .55rem/1 var(--sans);color:var(--musgo)}
+.logo__img{display:block;width:48px;height:48px}
+.site-footer .logo__img{width:56px;height:56px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+@media (max-width:599px){.site-header .logo__img{width:42px;height:42px}}
+.phone{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:8px 14px;border:1.5px solid var(--floresta);border-radius:var(--radius);color:var(--floresta);text-decoration:none;font-weight:600;transition:background-color .2s ease}
+.phone:hover{background:var(--branco)}
+.phone .icon{width:20px;height:20px}
+.phone__txt{display:flex;flex-direction:column;line-height:1.2}
+.phone__lbl{display:none;font-size:.68rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-2)}
+.phone__num{font-size:.95rem;white-space:nowrap}
+@media (max-width:420px){.logo__name{display:none}.phone{padding:8px 12px}}
+@media (min-width:768px){.phone__lbl{display:block}}
+
+/* ---------- Dobra 1 — Hero ---------- */
+.hero{background:var(--branco);padding-block:clamp(40px, 8vw, 112px) clamp(56px, 9vw, 120px)}
+.hero__grid{display:grid;gap:32px;align-items:center}
+.hero h1{font-size:clamp(2.2rem, 5.2vw, 4rem);line-height:1.06;max-width:14ch}
+.hero__sub{margin-top:16px;font-family:var(--serif);font-size:clamp(1.25rem, 2.2vw, 1.65rem);color:var(--floresta)}
+.hero__cta{margin-top:28px}
+@media (min-width:960px){
+  .hero__grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px, 6vw, 88px)}
+}
+
+.video{position:relative;border-radius:var(--radius);overflow:hidden;background:var(--floresta);box-shadow:0 30px 60px -30px rgba(35,39,42,.45)}
+.ph--video{--ar:16/9;background:repeating-linear-gradient(135deg, rgba(255,255,255,.05) 0 14px, transparent 14px 28px), var(--musgo);align-items:flex-start}
+.video__poster img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.video__poster::after{content:"";position:absolute;inset:0;background:rgba(35,39,42,.18);pointer-events:none}
+.video__play{position:absolute;inset:0;margin:auto;width:76px;height:76px;border-radius:50%;border:0;cursor:pointer;background:rgba(255,255,255,.95);color:var(--floresta);display:grid;place-items:center;transition:transform .2s ease, background-color .2s ease}
+.video__play:hover{transform:scale(1.06);background:var(--branco)}
+.video__play svg{width:28px;height:28px;margin-left:4px;fill:currentColor}
+.video iframe,.video video{width:100%;aspect-ratio:16/9;border:0;background:#000}
+.video__msg{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(12,55,51,.92);color:var(--areia);font-size:.85rem;padding:10px 12px;border-radius:4px}
+@media (max-width:599px){.video__play{width:62px;height:62px}.ph--video .ph__label{font-size:.62rem;max-width:80%}}
+
+/* ---------- Dobra 2 — Panorama ---------- */
+.panorama{background:var(--floresta)}
+.panorama__text{max-width:30em;margin-inline:auto;text-align:center;font-family:var(--serif);font-size:clamp(1.2rem, 2.3vw, 1.6rem);line-height:1.55;color:var(--branco)}
+@media (max-width:599px){.panorama__text{text-align:left}}
+
+/* ---------- Dobra 3 — Como a visita funciona ---------- */
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--linha);border:1px solid var(--linha);border-radius:var(--radius);overflow:hidden;margin:0}
+@media (min-width:960px){.facts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.fact{background:var(--branco);padding:20px 16px 22px;display:flex;flex-direction:column;gap:8px}
+.fact .icon{color:var(--musgo);width:26px;height:26px}
+.fact dt{font-size:.76rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mogno)}
+.fact dd{margin:0;font-size:.97rem}
+.notice{margin-top:24px;display:flex;gap:14px;align-items:flex-start;padding:18px 20px;border-left:3px solid var(--musgo);background:var(--areia-2);border-radius:0 var(--radius) var(--radius) 0;font-size:.95rem}
+.notice .icon{color:var(--musgo);margin-top:2px}
+
+/* ---------- Dobra 4 — Cards (carrossel no mobile) ---------- */
+.cards{list-style:none;margin:0 calc(-1 * var(--gutter));padding:0 var(--gutter) 8px;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);-webkit-overflow-scrolling:touch}
+.card{flex:0 0 84%;scroll-snap-align:start;background:var(--branco);border:1px solid var(--linha);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s ease, transform .25s ease}
+.card:hover{border-color:rgba(91,107,58,.45)}
+.card__body{padding:22px 20px 24px;display:flex;flex-direction:column;gap:10px}
+.card__icon{width:44px;height:44px;border-radius:50%;border:1px solid rgba(91,107,58,.35);color:var(--musgo);display:grid;place-items:center;margin-top:-44px;background:var(--branco);position:relative}
+.card p{color:var(--tinta-2);font-size:.97rem}
+@media (min-width:700px){.card{flex-basis:46%}}
+@media (min-width:1024px){
+  .cards{margin:0;padding:0;overflow:visible;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px}
+  .card{grid-column:span 2}
+  .card:nth-child(4){grid-column:2 / span 2}
+  .card:nth-child(5){grid-column:4 / span 2}
+  .card:hover{transform:translateY(-2px)}
+}
+
+/* ---------- Dobra 5 — Pessoas ---------- */
+.people{list-style:none;margin:0;padding:0;display:grid;gap:36px}
+@media (min-width:700px){.people{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1024px){.people{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}}
+.person{display:flex;flex-direction:column;gap:10px}
+.person .ph{margin-bottom:8px}
+.person__name{font-size:1.3rem}
+.person__role{font-size:.9rem;font-weight:600;color:var(--musgo)}
+.person__bio{font-size:.95rem;color:var(--tinta-2)}
+.person__quote{margin-top:4px;padding-top:12px;border-top:1px solid var(--linha);font-family:var(--serif);font-size:1.05rem;line-height:1.45;color:var(--tinta)}
+.band{margin-top:clamp(48px, 8vw, 80px);background:var(--cafe-escuro);color:var(--areia);border-radius:var(--radius);padding:clamp(26px, 5vw, 44px);display:grid;gap:16px;align-items:center}
+@media (min-width:860px){.band{grid-template-columns:auto 1fr;gap:30px}}
+.band__icon{width:54px;height:54px;border-radius:50%;border:1px solid var(--linha-clara);display:grid;place-items:center;color:#C9CFB2}
+.band p{font-family:var(--serif);font-size:clamp(1.15rem, 2.1vw, 1.5rem);line-height:1.35;color:var(--branco)}
+
+/* ---------- Dobra 6 — Timeline ---------- */
+.steps{list-style:none;margin:0;padding:0;display:grid}
+.step{position:relative;padding:0 0 34px 62px}
+.step:last-child{padding-bottom:0}
+.step::before{content:"";position:absolute;left:21px;top:44px;bottom:0;width:1px;background:rgba(91,107,58,.35)}
+.step:last-child::before{display:none}
+.step__num{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;background:var(--floresta);color:var(--areia);display:grid;place-items:center;font:500 1.1rem/1 var(--serif)}
+.step h3{font-size:1.15rem;padding-top:9px}
+.step p{margin-top:8px;color:var(--tinta-2);font-size:.97rem;max-width:42ch}
+.step--final p{font-family:var(--serif);font-size:1.1rem;line-height:1.4;padding-top:8px;margin-top:0;color:var(--tinta)}
+@media (min-width:960px){
+  .steps{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+  .step{padding:62px 0 0}
+  .step::before{left:52px;right:-32px;top:21px;bottom:auto;width:auto;height:1px}
+  .step h3,.step--final p{padding-top:0}
+}
+
+/* ---------- Dobra 7 — Formulário ---------- */
+.form-card{--focus:var(--floresta);max-width:760px;margin-inline:auto;background:var(--branco);color:var(--tinta);border-radius:8px;padding:clamp(22px, 5vw, 44px);box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+.form-grid{display:grid;gap:18px}
+@media (min-width:640px){.form-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.f--full{grid-column:1 / -1}}
+.f{display:flex;flex-direction:column;gap:6px;border:0;padding:0;margin:0;min-width:0}
+.f label,.f legend{font-size:.92rem;font-weight:600;color:var(--tinta);padding:0}
+.f legend{margin-bottom:8px}
+.req{color:var(--mogno)}
+.f input[type=text],.f input[type=email],.f input[type=tel],.f input[type=date],.f input[type=number]{
+  width:100%;min-height:50px;padding:12px 14px;font:400 1rem/1.3 var(--sans);color:var(--tinta);
+  background:var(--branco);border:1px solid rgba(35,39,42,.28);border-radius:var(--radius);
+  transition:border-color .2s ease, box-shadow .2s ease;-webkit-appearance:none;appearance:none}
+.f input::placeholder{color:#7C807C}
+.f input:focus-visible{outline:none;border-color:var(--musgo);box-shadow:0 0 0 3px rgba(91,107,58,.28)}
+.f input[aria-invalid=true]{border-color:var(--erro);box-shadow:0 0 0 1px var(--erro)}
+.f__err{font-size:.85rem;color:var(--erro);font-weight:500;min-height:0}
+.f__err:empty{display:none}
+.f__err--form{margin:18px 0 0}
+.radios{display:flex;gap:12px;flex-wrap:wrap}
+.radio{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 18px;background:var(--branco);border:1px solid rgba(35,39,42,.28);border-radius:var(--radius);cursor:pointer;font-weight:500}
+.radio input{width:18px;height:18px;accent-color:var(--musgo);margin:0}
+.radio:has(input:checked){border-color:var(--musgo);box-shadow:0 0 0 1px var(--musgo)}
+.radio:has(input:focus-visible){outline:3px solid var(--floresta);outline-offset:2px}
+fieldset[aria-invalid=true] .radio{border-color:var(--erro)}
+#submit-btn{margin-top:26px}
+.form-legal{margin-top:14px;font-size:.82rem;color:var(--tinta-2);text-align:center}
+.form-legal a{color:var(--musgo);font-weight:500}
+.success{text-align:center;padding:12px 0}
+.success:focus{outline:none}
+.success__icon{width:62px;height:62px;border-radius:50%;background:var(--musgo);color:var(--areia);display:grid;place-items:center;margin:0 auto 18px}
+.success__icon .icon{width:30px;height:30px;stroke-width:2}
+.success__title{font-family:var(--serif);font-size:1.6rem;color:var(--tinta)}
+.success p:last-child{margin:12px auto 0;max-width:46ch;color:var(--tinta-2)}
+
+/* ---------- Rodapé ---------- */
+.site-footer{background:var(--floresta-2);color:rgba(255,255,255,.8);padding-block:52px 40px;font-size:.9rem}
+.footer-grid{display:grid;gap:28px}
+@media (min-width:860px){.footer-grid{grid-template-columns:1.2fr 1fr 1fr;gap:48px}}
+.site-footer .logo{color:var(--areia)}
+.site-footer .logo__mark{border-color:rgba(255,255,255,.5);color:var(--areia)}
+.footer-data{margin-top:14px}
+.footer-title{font-size:.74rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#C9CFB2;margin-bottom:10px}
+.footer-links{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.footer-links a{color:var(--areia);text-underline-offset:4px;display:inline-block;padding-block:6px}
+.disclaimer{margin-top:36px;padding-top:22px;border-top:1px solid var(--linha-clara);font-size:.86rem;color:rgba(255,255,255,.8)}
+
+/* ---------- CTA fixo (mobile) ---------- */
+.sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:12px var(--gutter) calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--linha);transform:translateY(110%);transition:transform .3s ease}
+.sticky-cta.is-on{transform:none}
+@media (min-width:900px){.sticky-cta{display:none}}
+@media (max-width:899px){.site-footer{padding-bottom:110px}}
+
+/* ---------- Páginas legais ---------- */
+.legal-page{padding-block:var(--sec-y);background:var(--branco);min-height:70vh}
+.legal-page .wrap{max-width:820px}
+.legal-page h1{font-size:clamp(1.8rem, 4vw, 2.6rem);margin-bottom:20px}
+.legal-page p{margin-top:14px;color:var(--tinta-2)}
+.back{display:inline-block;margin-top:28px;color:var(--musgo);font-weight:600}
+
+/* ---------- Microinterações ---------- */
+.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease, transform .7s ease}
+.js .reveal.is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .js .reveal{opacity:1;transform:none}
+}
+
+/* ---------- Fotos e elementos do conceito criativo ---------- */
+/* Selo discreto do hero */
+.seal{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:7px 14px 7px 10px;border:1px solid rgba(12,55,51,.25);border-radius:999px;font-size:.85rem;font-weight:500;color:var(--floresta);background:var(--areia-2)}
+.seal .icon{width:16px;height:16px;stroke-width:2}
+
+/* Microcopy abaixo do CTA da Dobra 3 */
+.cta-note{margin-top:12px;text-align:center;font-size:.85rem;color:var(--tinta-2)}
+
+/* Foto grande da Dobra 4 */
+.feature{position:relative;margin:0 0 clamp(28px, 5vw, 44px);border-radius:var(--radius);overflow:hidden}
+.feature img{width:100%;aspect-ratio:16/9;object-fit:cover}
+@media (min-width:900px){.feature img{aspect-ratio:21/9}}
+
+/* Legendas curtas e específicas sobre as fotos */
+.card__fig,.feature{margin-inline:0}
+.card__fig{position:relative;margin:0}
+.card__fig img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.card__fig figcaption,.feature figcaption{position:absolute;left:12px;top:12px;max-width:calc(100% - 24px);padding:5px 10px;border-radius:3px;background:rgba(35,39,42,.72);color:var(--areia);font-size:.76rem;font-weight:500;line-height:1.3}
+.feature figcaption{top:auto;bottom:14px;left:14px;font-size:.82rem}
+
+/* Fundo do formulário: tronco visto de baixo, escurecido */
+.section--photo{position:relative;isolation:isolate;
+  background-image:linear-gradient(rgba(12,55,51,.90), rgba(12,55,51,.94)), url("../assets/img/tronco-1600.jpg");
+  background-image:linear-gradient(rgba(12,55,51,.90), rgba(12,55,51,.94)), image-set(url("../assets/img/tronco-1600.webp") type("image/webp"), url("../assets/img/tronco-1600.jpg") type("image/jpeg"));
+  background-size:cover;background-position:center}
+
+/* Foto da guia (Dobra 5) */
+.person__photo img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--radius);margin-bottom:8px}
+
+/* Vídeo curto no card da guia */
+.person__media{position:relative;border-radius:var(--radius);overflow:hidden;margin-bottom:8px;background:var(--floresta)}
+.person__media .person__photo img{margin-bottom:0;border-radius:0}
+.person__media video{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#000}
+.clip__play{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px 8px 10px;border:0;border-radius:999px;cursor:pointer;
+  background:rgba(255,255,255,.94);color:var(--floresta);font:600 .85rem/1 var(--sans);transition:transform .2s ease, background-color .2s ease}
+.clip__play svg{width:22px;height:22px;fill:currentColor}
+.clip__play:hover{transform:scale(1.04);background:#fff}
+
+/* Quem conduz: duas pessoas */
+@media (min-width:700px){.people--2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:860px;margin-inline:auto;gap:40px}}
+
+/* =========================================================
+   MOVIMENTO E DINAMISMO
+   (tudo desligado para quem pede menos movimento no sistema)
+   ========================================================= */
+
+/* Rolagem suave (Lenis) */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+
+/* Cabeçalho ganha sombra depois que a página rola */
+.site-header{transition:box-shadow .3s ease, background-color .3s ease}
+.site-header.is-scrolled{box-shadow:0 6px 24px -12px rgba(35,39,42,.25)}
+
+/* Dobra 2: vídeo de fundo em movimento */
+.panorama{position:relative;overflow:hidden;isolation:isolate;min-height:clamp(420px, 72vh, 720px);display:flex;align-items:center;background:var(--floresta)}
+.panorama__media{position:absolute;inset:-12% 0;z-index:-2;will-change:transform}
+.panorama__video{width:100%;height:100%;object-fit:cover;display:block}
+.panorama::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg, rgba(12,55,51,.78) 0%, rgba(12,55,51,.62) 45%, rgba(12,55,51,.82) 100%)}
+.panorama__text{text-shadow:0 2px 18px rgba(0,0,0,.25)}
+
+/* Texto da Dobra 2 aparece palavra por palavra */
+.js [data-words] .w{display:inline-block;opacity:0;transform:translateY(.5em);filter:blur(4px);
+  transition:opacity .6s ease, transform .6s ease, filter .6s ease;transition-delay:calc(var(--wi) * 28ms)}
+.js [data-words].is-in .w{opacity:1;transform:none;filter:none}
+.js [data-words].reveal{opacity:1;transform:none}
+
+/* Entrada do hero ao carregar */
+@keyframes heroIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.js .hero-in > *{animation:heroIn .9s cubic-bezier(.2,.7,.2,1) both}
+.js .hero__text.hero-in > :nth-child(1){animation-delay:.05s}
+.js .hero__text.hero-in > :nth-child(2){animation-delay:.18s}
+.js .hero__text.hero-in > :nth-child(3){animation-delay:.3s}
+.js .hero__media.hero-in > *{animation-delay:.35s}
+
+/* Entradas escalonadas em grades e listas */
+.js .reveal{transition-delay:calc(var(--i, 0) * 90ms)}
+
+/* Fotos: leve zoom de aproximação ao entrar na tela */
+.card__fig,.feature,.person__media{overflow:hidden}
+.js .reveal .card__fig img,.js .reveal .person__photo img,.js .feature img{transform:scale(1.08);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.is-in .card__fig img,.js .reveal.is-in .person__photo img,.js .feature.is-in img{transform:scale(1)}
+.card:hover .card__fig img{transform:scale(1.03)!important;transition-duration:.6s}
+
+/* Parallax: o deslocamento é aplicado pelo JS em [data-parallax] */
+.feature{aspect-ratio:16/9}
+@media (min-width:900px){.feature{aspect-ratio:21/9}}
+.feature picture{position:absolute;inset:-8% 0;display:block;will-change:transform}
+.feature img{width:100%;height:100%!important;aspect-ratio:auto!important;object-fit:cover}
+.feature figcaption{z-index:1}
+
+/* Timeline: a linha se desenha quando a etapa entra na tela */
+.js .step::before{transform:scaleY(0);transform-origin:top;transition:transform .9s ease .25s}
+.js .step.is-in::before{transform:none}
+@media (min-width:960px){.js .step::before{transform:scaleX(0);transform-origin:left}.js .step.is-in::before{transform:none}}
+.js .step__num{transition:transform .5s cubic-bezier(.3,1.6,.5,1) .1s, background-color .3s ease;transform:scale(.6)}
+.js .step.is-in .step__num{transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  .js [data-words] .w{opacity:1;transform:none;filter:none}
+  .js .hero-in > *{animation:none}
+  .js .reveal .card__fig img,.js .reveal .person__photo img,.js .feature img{transform:none}
+  .js .step::before,.js .step__num{transform:none}
+  .panorama__media{inset:0}
+}
+
+/* =========================================================
+   FUNDOS EM MOVIMENTO (hero e faixa de Quem conduz)
+   ========================================================= */
+.bgv{position:absolute;inset:0;z-index:-2;overflow:hidden;will-change:transform}
+.bgv video{width:100%;height:100%;object-fit:cover;display:block}
+
+/* Hero escuro sobre o loop "o Polo visto do alto" */
+.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--floresta);color:#fff}
+.hero .bgv{inset:-6% 0}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(90deg, rgba(12,55,51,.92) 0%, rgba(12,55,51,.74) 45%, rgba(12,55,51,.48) 100%)}
+@media (max-width:959px){.hero::before{background:linear-gradient(180deg, rgba(12,55,51,.9) 0%, rgba(12,55,51,.72) 55%, rgba(12,55,51,.6) 100%)}}
+.hero h1{color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.25)}
+.hero__sub{color:#E8C8B0}
+.hero .seal{color:#fff;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.35);backdrop-filter:blur(4px)}
+.hero{--focus:#fff}
+.hero .video{box-shadow:0 30px 70px -25px rgba(0,0,0,.6)}
+
+/* Faixa de Quem conduz sobre o loop "mãos no campo" */
+.band{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(220px, 32vw, 340px);background:var(--cafe-escuro)}
+.band::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg, rgba(30,18,13,.86) 0%, rgba(30,18,13,.62) 100%)}
+.band__icon{background:rgba(255,255,255,.06)}
+
+@media (prefers-reduced-motion:reduce){.hero .bgv{inset:0}}
