@@ -289,14 +289,6 @@ fieldset[aria-invalid=true] .radio{border-color:var(--erro)}
 /* Foto da guia (Dobra 5) */
 .person__photo img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--radius);margin-bottom:8px}
 
-/* Dobra 6: cabeçalho + close da folha */
-.d6-top{display:grid;gap:28px;margin-bottom:clamp(36px, 6vw, 60px)}
-.d6-top .sec-head{margin-bottom:0}
-.d6-fig{position:relative;margin:0;border-radius:var(--radius);overflow:hidden;max-width:420px}
-.d6-fig img{width:100%;aspect-ratio:9/10;object-fit:cover}
-.d6-fig figcaption{position:absolute;left:12px;bottom:12px;padding:5px 10px;border-radius:3px;background:rgba(35,39,42,.72);color:#fff;font-size:.76rem;font-weight:500}
-@media (min-width:960px){.d6-top{grid-template-columns:minmax(0,1fr) 340px;align-items:center;gap:64px}.d6-fig{max-width:none}}
-
 /* Vídeo curto no card da guia */
 .person__media{position:relative;border-radius:var(--radius);overflow:hidden;margin-bottom:8px;background:var(--floresta)}
 .person__media .person__photo img{margin-bottom:0;border-radius:0}
@@ -308,3 +300,70 @@ fieldset[aria-invalid=true] .radio{border-color:var(--erro)}
 
 /* Quem conduz: duas pessoas */
 @media (min-width:700px){.people--2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:860px;margin-inline:auto;gap:40px}}
+
+/* =========================================================
+   MOVIMENTO E DINAMISMO
+   (tudo desligado para quem pede menos movimento no sistema)
+   ========================================================= */
+
+/* Rolagem suave (Lenis) */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+
+/* Cabeçalho ganha sombra depois que a página rola */
+.site-header{transition:box-shadow .3s ease, background-color .3s ease}
+.site-header.is-scrolled{box-shadow:0 6px 24px -12px rgba(35,39,42,.25)}
+
+/* Dobra 2: vídeo de fundo em movimento */
+.panorama{position:relative;overflow:hidden;isolation:isolate;min-height:clamp(420px, 72vh, 720px);display:flex;align-items:center;background:var(--floresta)}
+.panorama__media{position:absolute;inset:-12% 0;z-index:-2;will-change:transform}
+.panorama__video{width:100%;height:100%;object-fit:cover;display:block}
+.panorama::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg, rgba(12,55,51,.78) 0%, rgba(12,55,51,.62) 45%, rgba(12,55,51,.82) 100%)}
+.panorama__text{text-shadow:0 2px 18px rgba(0,0,0,.25)}
+
+/* Texto da Dobra 2 aparece palavra por palavra */
+.js [data-words] .w{display:inline-block;opacity:0;transform:translateY(.5em);filter:blur(4px);
+  transition:opacity .6s ease, transform .6s ease, filter .6s ease;transition-delay:calc(var(--wi) * 28ms)}
+.js [data-words].is-in .w{opacity:1;transform:none;filter:none}
+.js [data-words].reveal{opacity:1;transform:none}
+
+/* Entrada do hero ao carregar */
+@keyframes heroIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.js .hero-in > *{animation:heroIn .9s cubic-bezier(.2,.7,.2,1) both}
+.js .hero__text.hero-in > :nth-child(1){animation-delay:.05s}
+.js .hero__text.hero-in > :nth-child(2){animation-delay:.18s}
+.js .hero__text.hero-in > :nth-child(3){animation-delay:.3s}
+.js .hero__media.hero-in > *{animation-delay:.35s}
+
+/* Entradas escalonadas em grades e listas */
+.js .reveal{transition-delay:calc(var(--i, 0) * 90ms)}
+
+/* Fotos: leve zoom de aproximação ao entrar na tela */
+.card__fig,.feature,.person__media{overflow:hidden}
+.js .reveal .card__fig img,.js .reveal .person__photo img,.js .feature img{transform:scale(1.08);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.is-in .card__fig img,.js .reveal.is-in .person__photo img,.js .feature.is-in img{transform:scale(1)}
+.card:hover .card__fig img{transform:scale(1.03)!important;transition-duration:.6s}
+
+/* Parallax: o deslocamento é aplicado pelo JS em [data-parallax] */
+.feature{aspect-ratio:16/9}
+@media (min-width:900px){.feature{aspect-ratio:21/9}}
+.feature picture{position:absolute;inset:-8% 0;display:block;will-change:transform}
+.feature img{width:100%;height:100%!important;aspect-ratio:auto!important;object-fit:cover}
+.feature figcaption{z-index:1}
+
+/* Timeline: a linha se desenha quando a etapa entra na tela */
+.js .step::before{transform:scaleY(0);transform-origin:top;transition:transform .9s ease .25s}
+.js .step.is-in::before{transform:none}
+@media (min-width:960px){.js .step::before{transform:scaleX(0);transform-origin:left}.js .step.is-in::before{transform:none}}
+.js .step__num{transition:transform .5s cubic-bezier(.3,1.6,.5,1) .1s, background-color .3s ease;transform:scale(.6)}
+.js .step.is-in .step__num{transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  .js [data-words] .w{opacity:1;transform:none;filter:none}
+  .js .hero-in > *{animation:none}
+  .js .reveal .card__fig img,.js .reveal .person__photo img,.js .feature img{transform:none}
+  .js .step::before,.js .step__num{transform:none}
+  .panorama__media{inset:0}
+}

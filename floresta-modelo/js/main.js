@@ -55,6 +55,70 @@
   }
 
   /* ---------------------------------------------------------
+     1b. Movimento: rolagem suave, cabeçalho, palavras, escalonamento
+     --------------------------------------------------------- */
+  var header = document.querySelector(".site-header");
+  var lenis = null;
+  if (!reduce && window.Lenis) {
+    try {
+      lenis = new window.Lenis({
+        lerp: 0.09,
+        smoothWheel: true,
+        autoRaf: true,
+        anchors: { offset: -((header && header.offsetHeight) || 64) - 8 }
+      });
+    } catch (e) { lenis = null; }
+  }
+
+  // Texto da Dobra 2: cada palavra entra em sequência
+  document.querySelectorAll("[data-words]").forEach(function (el) {
+    var words = el.textContent.trim().split(/\s+/);
+    el.setAttribute("aria-label", el.textContent.trim());
+    el.innerHTML = words.map(function (w, i) {
+      return '<span class="w" aria-hidden="true" style="--wi:' + i + '">' + w.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</span>";
+    }).join(" ");
+  });
+
+  // Cards, pessoas e etapas entram um depois do outro
+  document.querySelectorAll(".cards, .people, .steps").forEach(function (list) {
+    Array.prototype.forEach.call(list.children, function (child, i) { child.style.setProperty("--i", i); });
+  });
+
+  // Parallax leve e sombra do cabeçalho, calculados uma vez por quadro
+  var parallax = reduce ? [] : Array.prototype.slice.call(document.querySelectorAll("[data-parallax]"));
+  var pending = false;
+  function onScrollFrame() {
+    pending = false;
+    var vh = window.innerHeight;
+    if (header) header.classList.toggle("is-scrolled", window.scrollY > 8);
+    parallax.forEach(function (el) {
+      var box = el.parentElement.getBoundingClientRect();
+      if (box.bottom < -100 || box.top > vh + 100) return;
+      var delta = (box.top + box.height / 2) - vh / 2;
+      el.style.transform = "translate3d(0," + (-delta * parseFloat(el.getAttribute("data-parallax"))).toFixed(1) + "px,0)";
+    });
+  }
+  function requestFrame() { if (!pending) { pending = true; requestAnimationFrame(onScrollFrame); } }
+  if (lenis) lenis.on("scroll", requestFrame);
+  window.addEventListener("scroll", requestFrame, { passive: true });
+  window.addEventListener("resize", requestFrame);
+  requestFrame();
+
+  // Vídeo de fundo da Dobra 2: só carrega e toca quando está na tela
+  var bg = document.querySelector(".panorama__video");
+  var saveData = navigator.connection && navigator.connection.saveData;
+  if (bg && !reduce && !saveData && hasIO) {
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          if (!bg.src) bg.src = bg.getAttribute("data-src");
+          var p = bg.play(); if (p && p.catch) p.catch(function () {});
+        } else if (!bg.paused) { bg.pause(); }
+      });
+    }, { rootMargin: "200px 0px" }).observe(bg);
+  }
+
+  /* ---------------------------------------------------------
      2. Animação de entrada ao rolar
      --------------------------------------------------------- */
   var reveals = document.querySelectorAll(".reveal");
