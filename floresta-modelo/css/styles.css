@@ -475,3 +475,7 @@ html.lenis,html.lenis body{height:auto}
 
 /* Quem conduz: três pessoas */
 .people--3 .person__photo img,.people--3 .ph--portrait{aspect-ratio:4/5}
+.people--3{max-width:880px;margin-inline:auto}
+@media (min-width:700px){.people--3{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}}
+@media (max-width:699px){.people--3{display:flex;flex-wrap:wrap;justify-content:center;gap:20px 16px}.people--3 > .person{width:calc(50% - 8px)}.people--3 .person__name{font-size:1.05rem}.people--3 .person__role{font-size:.8rem}}
+.people--3 .person__name{font-size:1.15rem}
