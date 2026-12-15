@@ -16,7 +16,7 @@ window.FM_CONFIG = {
 
   /* WhatsApp dos botões de agendamento (só números, com 55 + DDD) e mensagem inicial */
   whatsappNumber: "554391007361",
-  whatsappMessage: "Olá! Gostaria de agendar uma visita ao Polo Florestal.",
+  whatsappMessage: "Olá! Gostaria de agendar uma visita à Floresta Modelo.",
 
   /* Limite de visitantes por pedido */
   maxVisitors: 10

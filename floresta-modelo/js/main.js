@@ -1,5 +1,5 @@
 /* =========================================================
-   Polo Florestal — comportamento da página
+   Floresta Modelo — comportamento da página
    ========================================================= */
 (function () {
   "use strict";
@@ -156,11 +156,11 @@
         el = document.createElement("video");
         el.src = src; el.controls = true; el.autoplay = true; el.playsInline = true;
         el.poster = "assets/img/video-poster.jpg";
-        el.setAttribute("aria-label", "Vídeo do diretor apresentando o Polo Florestal");
+        el.setAttribute("aria-label", "Vídeo do diretor apresentando a Floresta Modelo");
       } else {
         el = document.createElement("iframe");
         el.src = src + (src.indexOf("?") > -1 ? "&" : "?") + "autoplay=1&rel=0";
-        el.title = "Vídeo do diretor apresentando o Polo Florestal";
+        el.title = "Vídeo do diretor apresentando a Floresta Modelo";
         el.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
         el.allowFullscreen = true;
       }
