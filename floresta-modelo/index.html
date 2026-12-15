@@ -50,6 +50,7 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.1 6.1l1.4-2.3L20 15.5V19a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></symbol>
   <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M3.5 20.5l1.3-4.1A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 8.6c.2-.5.6-.6.9-.6h.4c.2 0 .4.1.5.4l.6 1.4c.1.2 0 .5-.1.7l-.5.6c-.1.1-.1.3 0 .5.6 1.1 1.5 2 2.6 2.6.2.1.4.1.5 0l.6-.6c.2-.2.4-.2.7-.1l1.4.6c.3.1.4.3.4.5v.4c0 .3-.2.7-.6.9-.7.4-1.6.5-2.4.2a9 9 0 0 1-4.9-4.9c-.3-.9-.2-1.8.2-2.5z"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
   <symbol id="i-seedling" viewBox="0 0 24 24"><path d="M12 21v-9"/><path d="M12 12c0-4 3-7 8-7 0 4-3 7-8 7z"/><path d="M12 14.5c0-3-2.5-5.5-7-5.5 0 3 2.5 5.5 7 5.5z"/><path d="M7 21h10"/></symbol>
   <symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M12 3l5.5 7H15l4 6H5l4-6H6.5z"/></symbol>
@@ -74,10 +75,20 @@
     <a class="logo" href="#topo">
       <picture><source srcset="assets/img/logo-ibf-96.webp 1x, assets/img/logo-ibf-192.webp 2x" type="image/webp"><img class="logo__img" src="assets/img/logo-ibf-96.png" srcset="assets/img/logo-ibf-96.png 1x, assets/img/logo-ibf-192.png 2x" width="48" height="48" alt="IBF"></picture>
     </a>
-        <a class="phone" href="tel:+554391007361" data-track="phone_click" aria-label="Ligar para a Floresta Modelo: (43) 9100-7361">
-      <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
-      <span class="phone__txt"><span class="phone__lbl">Telefone de contato</span><span class="phone__num">(43) 9100-7361</span></span>
-    </a>
+        <nav class="social" aria-label="Contato e redes sociais">
+      <a class="social__link social__link--tel" href="tel:+554391007361" data-track="phone_click" aria-label="Ligar para (43) 9100-7361">
+        <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span class="social__num">(43) 9100-7361</span>
+      </a>
+      <a class="social__link" href="https://wa.me/554391007361?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20uma%20visita%20%C3%A0%20Floresta%20Modelo." target="_blank" rel="noopener" data-wa data-cta="header_whatsapp" aria-label="Conversar pelo WhatsApp">
+        <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+      </a>
+      <a class="social__link" href="" target="_blank" rel="noopener" data-social="instagram" aria-label="Instagram da IBF">
+        <svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>
+      </a>
+      <a class="social__link" href="" target="_blank" rel="noopener" data-social="linkedin" aria-label="LinkedIn da IBF">
+        <span class="social__in" aria-hidden="true">in</span>
+      </a>
+    </nav>
   </div>
 </header>
 
@@ -85,9 +96,10 @@
 
   <!-- ===================== DOBRA 1 — HERO ===================== -->
   <section class="hero" id="hero" aria-labelledby="hero-title">
+    <div class="hero__field" aria-hidden="true"></div>
     <div class="wrap hero__grid">
       <div class="hero__text hero-in">
-        <h1 id="hero-title">Mogno africano para o mercado specialty</h1>
+        <div class="hero__titlebox"><h1 id="hero-title">Mogno africano para o mercado specialty</h1></div>
         <p class="hero__lead">Um modelo seleto, onde a origem e a nobreza definem valor.</p>
         <p class="hero__sub">Visite a nossa Floresta Modelo.</p>
         <p class="seal"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Visita guiada por equipe técnica</p>

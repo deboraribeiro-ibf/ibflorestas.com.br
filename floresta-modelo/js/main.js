@@ -197,6 +197,15 @@
   });
 
   /* ---------------------------------------------------------
+     3d. Redes sociais do cabeçalho: só aparecem com link preenchido
+     --------------------------------------------------------- */
+  [["instagram", CFG.instagramUrl], ["linkedin", CFG.linkedinUrl]].forEach(function (pair) {
+    var a = document.querySelector('[data-social="' + pair[0] + '"]');
+    if (!a) return;
+    if (pair[1]) { a.href = pair[1]; } else { a.remove(); }
+  });
+
+  /* ---------------------------------------------------------
      4. Cliques em CTAs e no telefone
      --------------------------------------------------------- */
   document.addEventListener("click", function (e) {

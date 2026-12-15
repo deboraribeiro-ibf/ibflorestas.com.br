@@ -383,3 +383,32 @@ html.lenis,html.lenis body{height:auto}
 .hero__lead{margin-top:18px;max-width:34ch;font-size:clamp(1.05rem, 1.6vw, 1.25rem);line-height:1.5;color:var(--tinta-2)}
 .hero__lead + .hero__sub{margin-top:14px}
 .js .hero__text.hero-in > :nth-child(4){animation-delay:.42s}
+
+/* =========================================================
+   CABEÇALHO: contato e redes em ícones discretos
+   ========================================================= */
+.social{display:flex;align-items:center;gap:6px}
+.social__link{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:999px;color:var(--floresta);border:1px solid rgba(12,55,51,.18);text-decoration:none;transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+.social__link .icon{width:18px;height:18px}
+.social__link:hover{background:var(--floresta);color:#FCEFE3;border-color:var(--floresta)}
+.social__link--tel{display:inline-flex;gap:8px;width:auto;padding:0 14px 0 11px;font-size:.88rem;font-weight:600}
+.social__in{font:700 .95rem/1 var(--sans);letter-spacing:-.02em}
+@media (max-width:599px){.social__num{display:none}.social__link--tel{width:38px;padding:0;justify-content:center}}
+
+/* =========================================================
+   HERO: camadas de cor (campo verde, faixa de madeira, cartão escuro)
+   ========================================================= */
+.hero{position:relative;isolation:isolate;overflow:hidden}
+.hero__field{position:absolute;z-index:-1;background:var(--floresta);right:0;bottom:0;left:0;height:42%}
+.hero__field::after{content:"";position:absolute;left:0;top:0;width:96px;height:4px;background:#98BD11}
+@media (min-width:960px){.hero__field{left:auto;top:0;height:auto;width:38%}.hero__field::after{left:auto;right:0}}
+
+.hero__titlebox{position:relative;isolation:isolate}
+.hero__titlebox::before{content:"";position:absolute;z-index:-1;left:-28px;right:12%;top:42%;bottom:-38px;background:#E8C8B0;border-radius:2px}
+@media (max-width:599px){.hero__titlebox::before{left:-20px;right:6%;bottom:-34px}}
+
+.hero__lead{position:relative;margin-top:12px;margin-left:clamp(16px, 3vw, 36px);max-width:30ch;padding:18px 22px 18px 24px;
+  background:#1E120D;color:#FCEFE3;border-left:4px solid #98BD11;border-radius:2px;box-shadow:0 18px 40px -22px rgba(30,18,13,.6)}
+.hero__lead + .hero__sub{margin-top:20px}
+.hero__sub{color:#9A6040}
+.hero .video{box-shadow:0 34px 70px -28px rgba(0,0,0,.55)}
