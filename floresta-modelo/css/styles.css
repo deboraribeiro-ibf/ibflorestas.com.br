@@ -258,3 +258,29 @@ fieldset[aria-invalid=true] .radio{border-color:var(--erro)}
   *,*::before,*::after{transition:none!important;animation:none!important}
   .js .reveal{opacity:1;transform:none}
 }
+
+/* ---------- Fotos e elementos do conceito criativo ---------- */
+/* Selo discreto do hero */
+.seal{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:7px 14px 7px 10px;border:1px solid rgba(91,107,58,.4);border-radius:999px;font-size:.85rem;font-weight:500;color:var(--musgo);background:rgba(255,255,255,.5)}
+.seal .icon{width:16px;height:16px;stroke-width:2}
+
+/* Microcopy abaixo do CTA da Dobra 3 */
+.cta-note{margin-top:12px;text-align:center;font-size:.85rem;color:var(--tinta-2)}
+
+/* Foto grande da Dobra 4 */
+.feature{position:relative;margin:0 0 clamp(28px, 5vw, 44px);border-radius:var(--radius);overflow:hidden}
+.feature img{width:100%;aspect-ratio:16/9;object-fit:cover}
+@media (min-width:900px){.feature img{aspect-ratio:21/9}}
+
+/* Legendas curtas e específicas sobre as fotos */
+.card__fig,.feature{margin-inline:0}
+.card__fig{position:relative;margin:0}
+.card__fig img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.card__fig figcaption,.feature figcaption{position:absolute;left:12px;top:12px;max-width:calc(100% - 24px);padding:5px 10px;border-radius:3px;background:rgba(35,39,42,.72);color:var(--areia);font-size:.76rem;font-weight:500;line-height:1.3}
+.feature figcaption{top:auto;bottom:14px;left:14px;font-size:.82rem}
+
+/* Fundo do formulário: tronco visto de baixo, escurecido */
+.section--photo{position:relative;isolation:isolate;
+  background-image:linear-gradient(rgba(12,55,51,.90), rgba(12,55,51,.94)), url("../assets/img/tronco-1600.jpg");
+  background-image:linear-gradient(rgba(12,55,51,.90), rgba(12,55,51,.94)), image-set(url("../assets/img/tronco-1600.webp") type("image/webp"), url("../assets/img/tronco-1600.jpg") type("image/jpeg"));
+  background-size:cover;background-position:center}
