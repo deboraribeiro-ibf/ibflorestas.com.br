@@ -19,8 +19,8 @@ window.FM_CONFIG = {
   whatsappMessage: "Olá! Gostaria de agendar uma visita à Floresta Modelo.",
 
   /* Redes sociais do cabeçalho (vazio = o ícone não aparece) */
-  instagramUrl: "",     // ex.: "https://www.instagram.com/ibf..."
-  linkedinUrl: "",      // ex.: "https://www.linkedin.com/company/..."
+  instagramUrl: "https://www.instagram.com/ibflorestas/",     // ex.: "https://www.instagram.com/ibf..."
+  linkedinUrl: "https://br.linkedin.com/company/ibflorestas",      // ex.: "https://www.linkedin.com/company/..."
 
   /* Limite de visitantes por pedido */
   maxVisitors: 10
