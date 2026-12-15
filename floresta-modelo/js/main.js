@@ -343,8 +343,11 @@
      3b. Links de WhatsApp montados a partir do config.js
      --------------------------------------------------------- */
   if (CFG.whatsappNumber) {
+    var qs = new URLSearchParams(location.search);
+    var origemWa = [qs.get("utm_source"), qs.get("utm_campaign")].filter(Boolean).join(" / ");
+    var waMsg = (CFG.whatsappMessage || "") + (origemWa ? "\n(Origem: " + origemWa + ")" : "");
     var waHref = "https://wa.me/" + String(CFG.whatsappNumber).replace(/\D/g, "") +
-      (CFG.whatsappMessage ? "?text=" + encodeURIComponent(CFG.whatsappMessage) : "");
+      (waMsg ? "?text=" + encodeURIComponent(waMsg) : "");
     document.querySelectorAll("[data-wa]").forEach(function (a) { a.href = waHref; });
   }
 
@@ -546,6 +549,32 @@
       if (origem) linhas.push("Origem: " + origem);
       var waUrl = "https://wa.me/" + String(CFG.whatsappNumber || "554391007361").replace(/\D/g, "") +
         "?text=" + encodeURIComponent(linhas.join("\n"));
+      // Ponte para a cadência da Meetime (Zapier/Make): envia sem esperar resposta, para o WhatsApp abrir na hora
+      var hook = (CFG.leadWebhookUrl || "").trim();
+      if (hook) {
+        var tel = String(fd.get("whatsapp") || "").replace(/\D/g, "");
+        var cu = String(fd.get("cidade_uf") || "").split("/");
+        var nomeC = String(fd.get("nome") || "").trim();
+        var lead = {
+          nome_completo: nomeC, primeiro_nome: nomeC.split(/\s+/)[0],
+          email: fd.get("email"), telefone: tel ? "+55" + tel : "",
+          cidade: (cu[0] || "").trim(), estado: (cu[1] || "").trim().toUpperCase(),
+          data_preferida: dataBR, visitantes: fd.get("visitantes"),
+          conhece_modelo: fd.get("conhece_modelo") === "sim" ? "Sim" : "Não",
+          conversao: "Pedido de visita – Floresta Modelo (formulário)",
+          canal: "Landing page Floresta Modelo",
+          utm_source: fd.get("utm_source") || "", utm_medium: fd.get("utm_medium") || "",
+          utm_campaign: fd.get("utm_campaign") || "", utm_content: fd.get("utm_content") || "",
+          utm_term: fd.get("utm_term") || "", gclid: fd.get("gclid") || "", fbclid: fd.get("fbclid") || "",
+          pagina: location.href.split("#")[0], referrer: document.referrer || "",
+          enviado_em: new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" })
+        };
+        try {
+          fetch(hook, { method: "POST", mode: "no-cors", keepalive: true,
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: new URLSearchParams(lead).toString() });
+        } catch (_) {}
+      }
       track("lead", { visitantes: fd.get("visitantes"), conhece_modelo: fd.get("conhece_modelo"), canal: "whatsapp" });
       track("whatsapp_click", { cta: "formulario" });
       var w = null;

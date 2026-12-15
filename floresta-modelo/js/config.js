@@ -14,6 +14,10 @@ window.FM_CONFIG = {
      Vazio = modo de teste: simula o sucesso sem enviar dados. */
   formEndpoint: "",
 
+  /* Cadência da Meetime: link do webhook da ponte (Zapier "Catch Hook" ou Make "Custom webhook").
+     O formulário envia os dados para cá e, ao mesmo tempo, abre o WhatsApp. Vazio = só WhatsApp. */
+  leadWebhookUrl: "",
+
   /* WhatsApp dos botões de agendamento (só números, com 55 + DDD) e mensagem inicial */
   whatsappNumber: "554391007361",
   whatsappMessage: "Olá! Gostaria de agendar uma visita à Floresta Modelo.",
