@@ -113,6 +113,24 @@
   }
 
   /* ---------------------------------------------------------
+     3c. Vídeos curtos nos cards de pessoas (carregam só no clique)
+     --------------------------------------------------------- */
+  document.querySelectorAll("[data-clip]").forEach(function (box) {
+    var btn = box.querySelector(".clip__play");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var v = document.createElement("video");
+      v.src = box.getAttribute("data-clip");
+      v.controls = true; v.autoplay = true; v.playsInline = true;
+      var img = box.querySelector("img");
+      if (img) v.poster = img.currentSrc || img.src;
+      v.setAttribute("aria-label", box.getAttribute("data-clip-title") || "Vídeo");
+      box.innerHTML = ""; box.appendChild(v);
+      track("video_play", { video: box.getAttribute("data-clip") });
+    });
+  });
+
+  /* ---------------------------------------------------------
      4. Cliques em CTAs e no telefone
      --------------------------------------------------------- */
   document.addEventListener("click", function (e) {
