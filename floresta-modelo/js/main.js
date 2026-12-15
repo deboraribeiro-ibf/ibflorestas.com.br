@@ -1,0 +1,271 @@
+/* =========================================================
+   Floresta Modelo — comportamento da página
+   ========================================================= */
+(function () {
+  "use strict";
+
+  var CFG = window.FM_CONFIG || {};
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var hasIO = "IntersectionObserver" in window;
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------------------------------------------------------
+     1. Rastreamento: GTM / GA4 / Meta Pixel (só com ID preenchido)
+     --------------------------------------------------------- */
+  window.dataLayer = window.dataLayer || [];
+
+  if (CFG.gtmId) {
+    window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+    loadScript("https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(CFG.gtmId));
+  } else if (CFG.ga4Id) {
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", CFG.ga4Id);
+    loadScript("https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(CFG.ga4Id));
+  }
+
+  if (CFG.metaPixelId) {
+    (function (f, b, e, v, n, t, s) {
+      if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = true; n.version = "2.0"; n.queue = [];
+      t = b.createElement(e); t.async = true; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+    })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+    window.fbq("init", CFG.metaPixelId);
+    window.fbq("track", "PageView");
+  }
+
+  function loadScript(src) {
+    var s = document.createElement("script");
+    s.async = true; s.src = src;
+    document.head.appendChild(s);
+  }
+
+  /* Envia um evento para o dataLayer (GTM/GA4) e, quando fizer sentido, para o Pixel */
+  function track(event, data) {
+    data = data || {};
+    try { window.dataLayer.push(Object.assign({ event: event }, data)); } catch (e) {}
+    if (!CFG.gtmId && window.gtag) { try { window.gtag("event", event, data); } catch (e) {} }
+    if (window.fbq) {
+      try {
+        if (event === "lead") window.fbq("track", "Lead");
+        else if (event === "phone_click") window.fbq("track", "Contact");
+        else window.fbq("trackCustom", event, data);
+      } catch (e) {}
+    }
+  }
+
+  /* ---------------------------------------------------------
+     2. Animação de entrada ao rolar
+     --------------------------------------------------------- */
+  var reveals = document.querySelectorAll(".reveal");
+  if (!hasIO || reduce) {
+    reveals.forEach(function (el) { el.classList.add("is-in"); });
+  } else {
+    var ro = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("is-in"); ro.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    reveals.forEach(function (el) { ro.observe(el); });
+  }
+
+  /* ---------------------------------------------------------
+     3. Vídeo do hero (carrega só no clique)
+     --------------------------------------------------------- */
+  var video = $("hero-video");
+  if (video) {
+    video.querySelector(".video__play").addEventListener("click", function () {
+      var src = (CFG.videoEmbedUrl || "").trim();
+      if (!src) {
+        if (!video.querySelector(".video__msg")) {
+          var m = document.createElement("p");
+          m.className = "video__msg"; m.setAttribute("role", "status");
+          m.textContent = "Vídeo ainda não configurado (js/config.js → videoEmbedUrl).";
+          video.appendChild(m);
+        }
+        return;
+      }
+      var el;
+      if (/\.(mp4|webm)(\?|$)/i.test(src)) {
+        el = document.createElement("video");
+        el.src = src; el.controls = true; el.autoplay = true; el.playsInline = true;
+        el.setAttribute("aria-label", "Vídeo do diretor apresentando a Floresta Modelo");
+      } else {
+        el = document.createElement("iframe");
+        el.src = src + (src.indexOf("?") > -1 ? "&" : "?") + "autoplay=1&rel=0";
+        el.title = "Vídeo do diretor apresentando a Floresta Modelo";
+        el.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+        el.allowFullscreen = true;
+      }
+      video.innerHTML = ""; video.appendChild(el);
+      track("video_play");
+    });
+  }
+
+  /* ---------------------------------------------------------
+     4. Cliques em CTAs e no telefone
+     --------------------------------------------------------- */
+  document.addEventListener("click", function (e) {
+    var cta = e.target.closest && e.target.closest("[data-cta]");
+    if (cta) {
+      var section = cta.closest("section");
+      track("cta_click", { cta: cta.getAttribute("data-cta"), secao: section ? section.id || "" : "fixo" });
+      var focusId = cta.getAttribute("data-focus");
+      if (focusId) setTimeout(function () { var f = $(focusId); if (f) f.focus({ preventScroll: true }); }, reduce ? 0 : 650);
+      return;
+    }
+    var tel = e.target.closest && e.target.closest("[data-track='phone_click']");
+    if (tel) track("phone_click");
+  });
+
+  /* ---------------------------------------------------------
+     5. CTA fixo no mobile: a partir da Dobra 3, some no formulário
+     --------------------------------------------------------- */
+  var sticky = $("sticky-cta"), d3 = $("como-funciona"), formSec = $("formulario");
+  if (sticky && d3 && formSec) {
+    var link = sticky.querySelector("a"), ticking = false;
+    var update = function () {
+      var vh = window.innerHeight;
+      var after3 = d3.getBoundingClientRect().top < vh * 0.85;
+      var formOn = formSec.getBoundingClientRect().top < vh * 0.9;
+      var on = after3 && !formOn;
+      sticky.classList.toggle("is-on", on);
+      sticky.setAttribute("aria-hidden", on ? "false" : "true");
+      link.tabIndex = on ? 0 : -1;
+      ticking = false;
+    };
+    window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  }
+
+  /* ---------------------------------------------------------
+     6. UTMs e ID do anúncio (guardados na sessão)
+     --------------------------------------------------------- */
+  var params = new URLSearchParams(location.search), store = {};
+  try { store = JSON.parse(sessionStorage.getItem("fm_track") || "{}"); } catch (e) { store = {}; }
+  ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "fbclid"].forEach(function (k) {
+    if (params.get(k)) store[k] = params.get(k);
+  });
+  var ad = params.get("ad_id") || params.get("adid") || params.get("utm_id");
+  if (ad) store.ad_id = ad;
+  try { sessionStorage.setItem("fm_track", JSON.stringify(store)); } catch (e) {}
+  store.page_url = location.href;
+  store.referrer = document.referrer || "";
+  document.querySelectorAll("[data-track-field]").forEach(function (inp) {
+    var k = inp.getAttribute("data-track-field");
+    if (store[k]) inp.value = store[k];
+  });
+
+  /* ---------------------------------------------------------
+     7. Formulário: máscara, validação e envio
+     --------------------------------------------------------- */
+  var form = $("visit-form");
+  if (!form) return;
+
+  var nome = $("f-nome"), wpp = $("f-whatsapp"), email = $("f-email"), cidade = $("f-cidade"),
+      data = $("f-data"), visit = $("f-visitantes"), fsConhece = $("fs-conhece");
+  var maxV = parseInt(CFG.maxVisitors, 10) || 10;
+  visit.max = maxV;
+
+  var t = new Date(); t.setDate(t.getDate() + 1);
+  var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+  var minDate = t.getFullYear() + "-" + pad(t.getMonth() + 1) + "-" + pad(t.getDate());
+  data.min = minDate;
+
+  wpp.addEventListener("input", function () {
+    var d = wpp.value.replace(/\D/g, "").slice(0, 11), out = d;
+    if (d.length > 0) out = "(" + d.slice(0, 2);
+    if (d.length >= 3) {
+      out += ") " + (d.length === 11
+        ? d.slice(2, 7) + (d.length > 7 ? "-" + d.slice(7) : "")
+        : d.slice(2, 6) + (d.length > 6 ? "-" + d.slice(6) : ""));
+    }
+    wpp.value = out;
+    if (wpp.getAttribute("aria-invalid") === "true") validate(wpp);
+  });
+
+  var rules = {
+    "f-nome": function (v) {
+      if (!v.trim()) return "Informe seu nome completo.";
+      if (v.trim().split(/\s+/).length < 2) return "Informe nome e sobrenome.";
+      return "";
+    },
+    "f-whatsapp": function (v) {
+      var d = v.replace(/\D/g, "");
+      if (!d) return "Informe seu WhatsApp com DDD.";
+      if (d.length < 10 || /^0/.test(d)) return "Número incompleto. Use o formato (11) 98765-4321.";
+      return "";
+    },
+    "f-email": function (v) {
+      if (!v.trim()) return "Informe seu e-mail.";
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())) return "Verifique o e-mail, ex.: nome@email.com.";
+      return "";
+    },
+    "f-cidade": function (v) {
+      if (!v.trim()) return "Informe sua cidade e UF.";
+      if (!/^.{2,}\/\s*[A-Za-z]{2}$/.test(v.trim())) return "Use o formato Cidade/UF, ex.: Goiânia/GO.";
+      return "";
+    },
+    "f-data": function (v) {
+      if (!v) return "Escolha uma data de preferência.";
+      if (v < minDate) return "Escolha uma data a partir de amanhã.";
+      return "";
+    },
+    "f-visitantes": function (v) {
+      var n = parseInt(v, 10);
+      if (!v || isNaN(n)) return "Informe o número de visitantes.";
+      if (n < 1 || n > maxV) return "Informe entre 1 e " + maxV + " visitantes.";
+      return "";
+    }
+  };
+
+  function setError(field, errId, msg) {
+    $(errId).textContent = msg;
+    field.setAttribute("aria-invalid", msg ? "true" : "false");
+  }
+  function validate(input) {
+    var msg = rules[input.id](input.value);
+    setError(input, "e-" + input.id.replace("f-", ""), msg);
+    return !msg;
+  }
+  function validateRadio() {
+    var ok = !!form.querySelector("input[name=conhece_modelo]:checked");
+    setError(fsConhece, "e-conhece", ok ? "" : "Selecione Sim ou Não.");
+    return ok;
+  }
+
+  [nome, wpp, email, cidade, data, visit].forEach(function (inp) {
+    inp.addEventListener("blur", function () { if (inp.value) validate(inp); });
+    inp.addEventListener("change", function () { if (inp.getAttribute("aria-invalid") === "true") validate(inp); });
+  });
+  form.querySelectorAll("input[name=conhece_modelo]").forEach(function (r) { r.addEventListener("change", validateRadio); });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    $("e-form").textContent = "";
+    var firstBad = null;
+    [nome, wpp, email, cidade, data, visit].forEach(function (f) { if (!validate(f) && !firstBad) firstBad = f; });
+    if (!validateRadio() && !firstBad) firstBad = form.querySelector("input[name=conhece_modelo]");
+    if (firstBad) { firstBad.focus(); return; }
+
+    var btn = $("submit-btn"), original = btn.textContent;
+    btn.disabled = true; btn.textContent = "Enviando…";
+
+    var endpoint = (CFG.formEndpoint || "").trim();
+    var fd = new FormData(form);
+    var req = endpoint
+      ? fetch(endpoint, { method: "POST", body: fd, headers: { Accept: "application/json" } })
+          .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); })
+      : new Promise(function (res) { setTimeout(res, 600); });
+
+    req.then(function () {
+      track("lead", { visitantes: fd.get("visitantes"), conhece_modelo: fd.get("conhece_modelo") });
+      form.hidden = true;
+      var ok = $("form-success"); ok.hidden = false; ok.focus();
+    }).catch(function () {
+      btn.disabled = false; btn.textContent = original;
+      $("e-form").textContent = "Não foi possível enviar agora. Verifique sua conexão e tente novamente.";
+    });
+  });
+})();
