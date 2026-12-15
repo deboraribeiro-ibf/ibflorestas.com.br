@@ -95,11 +95,12 @@
 
       <div class="hero__media">
         <div class="video" id="hero-video">
-          <!-- Capa do vídeo: trocar o .ph por
-               <img src="assets/img/video-poster.jpg" alt="" width="1280" height="720" fetchpriority="high"> -->
-          <div class="ph ph--video" role="img" aria-label="Espaço para o vídeo do diretor apresentando a Floresta Modelo">
-            <span class="ph__label" aria-hidden="true">VÍDEO 16:9 — Vídeo do diretor apresentando a Floresta Modelo</span>
-          </div>
+          <!-- Capa do vídeo (o vídeo só carrega no clique; arquivo em js/config.js → videoEmbedUrl) -->
+          <picture class="video__poster">
+            <source srcset="assets/img/video-poster.webp" type="image/webp">
+            <img src="assets/img/video-poster.jpg" width="1280" height="720" fetchpriority="high"
+                 alt="Viveiro de mudas de mogno africano na Floresta Modelo">
+          </picture>
           <button class="video__play" type="button" aria-label="Reproduzir: vídeo do diretor apresentando a Floresta Modelo">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
           </button>

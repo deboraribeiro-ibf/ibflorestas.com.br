@@ -8,7 +8,7 @@ window.FM_CONFIG = {
   metaPixelId: "",      // ex.: "123456789012345"
 
   /* Vídeo do hero: URL de incorporação (YouTube/Vimeo) ou arquivo .mp4 */
-  videoEmbedUrl: "",    // ex.: "https://www.youtube-nocookie.com/embed/ID"
+  videoEmbedUrl: "assets/video/visita-floresta.mp4", // ou "https://www.youtube-nocookie.com/embed/ID"
 
   /* Formulário: URL que recebe o POST (CRM, webhook ou serviço de formulário).
      Vazio = modo de teste: simula o sucesso sem enviar dados. */

@@ -89,6 +89,7 @@
       if (/\.(mp4|webm)(\?|$)/i.test(src)) {
         el = document.createElement("video");
         el.src = src; el.controls = true; el.autoplay = true; el.playsInline = true;
+        el.poster = "assets/img/video-poster.jpg";
         el.setAttribute("aria-label", "Vídeo do diretor apresentando a Floresta Modelo");
       } else {
         el = document.createElement("iframe");
