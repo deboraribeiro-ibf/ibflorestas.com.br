@@ -4,9 +4,9 @@
 window.FM_CONFIG = {
   /* Rastreamento (deixe vazio para não carregar) */
   gtmId: "",            // ex.: "GTM-XXXXXXX"
-  ga4Id: "",            // ex.: "G-XXXXXXXXXX" (use só se não usar o GTM)
+  ga4Id: "G-V73C38H88X", // GA4 da IBF (mesma propriedade do site principal)
   metaPixelId: "",      // ex.: "123456789012345"
-  googleAdsId: "",      // ex.: "AW-123456789" (sem GTM; com GTM, configure no contêiner)
+  googleAdsId: "AW-755203099", // Google Ads da IBF
   adsLeadLabel: "",     // rótulo da conversão de envio do formulário, ex.: "AbCdEfGhIj"
   adsWhatsappLabel: "", // rótulo da conversão de clique no WhatsApp
 
