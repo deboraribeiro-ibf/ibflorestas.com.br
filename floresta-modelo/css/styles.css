@@ -550,3 +550,6 @@ html.lenis,html.lenis body{height:auto}
   color:rgba(255,255,255,.92);font-size:clamp(1.05rem, 1.5vw, 1.2rem);line-height:1.55;text-shadow:0 1px 14px rgba(0,0,0,.3)}
 .hero .hero__sub{display:block;margin-top:18px;padding:0;background:none;box-shadow:none;border-radius:0;
   font-family:var(--sans);font-size:clamp(1rem, 1.4vw, 1.1rem);font-weight:600;color:#FFFFFF;text-shadow:0 1px 14px rgba(0,0,0,.3)}
+
+/* Fundo do móvel: o tampo e o veio ficam à esquerda, atrás do texto */
+.hero__bg img{object-position:30% 50%}
