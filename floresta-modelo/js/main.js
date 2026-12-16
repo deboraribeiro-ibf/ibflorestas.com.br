@@ -47,9 +47,11 @@
   /* Envia um evento para o dataLayer (GTM/GA4) e, quando fizer sentido, para o Pixel */
   function track(event, data) {
     data = data || {};
-    try { window.dataLayer.push(Object.assign({ event: event }, data)); } catch (e) {}
+    // No GA4, o lead usa o nome recomendado pelo Google (generate_lead), que já é evento principal na propriedade
+    var gaEvent = event === "lead" ? "generate_lead" : event;
+    try { window.dataLayer.push(Object.assign({ event: gaEvent }, data)); } catch (e) {}
     if (!CFG.gtmId && window.gtag) {
-      try { window.gtag("event", event, Object.assign({ transport_type: "beacon" }, data)); } catch (e) {}
+      try { window.gtag("event", gaEvent, Object.assign({ transport_type: "beacon" }, data)); } catch (e) {}
       // Conversões do Google Ads (só com ID e rótulo preenchidos)
       var label = event === "lead" ? CFG.adsLeadLabel : (event === "whatsapp_click" ? CFG.adsWhatsappLabel : "");
       if (CFG.googleAdsId && label) {
