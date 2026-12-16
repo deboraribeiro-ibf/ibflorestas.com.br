@@ -24,6 +24,7 @@
     window.gtag("js", new Date());
     if (CFG.ga4Id) window.gtag("config", CFG.ga4Id);
     if (CFG.googleAdsId) window.gtag("config", CFG.googleAdsId);
+    (CFG.googleAdsExtraIds || []).forEach(function (id) { if (id) window.gtag("config", id); });
     loadScript("https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(CFG.ga4Id || CFG.googleAdsId));
   }
 

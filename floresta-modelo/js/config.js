@@ -6,7 +6,8 @@ window.FM_CONFIG = {
   gtmId: "",            // ex.: "GTM-XXXXXXX"
   ga4Id: "G-V73C38H88X", // GA4 da IBF (mesma propriedade do site principal)
   metaPixelId: "",      // ex.: "123456789012345"
-  googleAdsId: "AW-755203099", // Google Ads da IBF
+  googleAdsId: "AW-10796183325", // Google Ads da conta IBF.com (587-077-6747), onde rodam as campanhas
+  googleAdsExtraIds: ["AW-755203099"], // outra tag do Google Ads presente no site principal (só público)
   adsLeadLabel: "",     // rótulo da conversão de envio do formulário, ex.: "AbCdEfGhIj"
   adsWhatsappLabel: "", // rótulo da conversão de clique no WhatsApp
 
