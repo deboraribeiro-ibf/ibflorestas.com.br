@@ -15,13 +15,16 @@
   window.dataLayer = window.dataLayer || [];
 
   if (CFG.gtmId) {
+    // Com GTM, GA4 / Google Ads / Pixel podem ser configurados dentro do contêiner
     window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
     loadScript("https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(CFG.gtmId));
-  } else if (CFG.ga4Id) {
+  } else if (CFG.ga4Id || CFG.googleAdsId) {
+    // Sem GTM: gtag.js direto, com GA4 e/ou Google Ads
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag("js", new Date());
-    window.gtag("config", CFG.ga4Id);
-    loadScript("https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(CFG.ga4Id));
+    if (CFG.ga4Id) window.gtag("config", CFG.ga4Id);
+    if (CFG.googleAdsId) window.gtag("config", CFG.googleAdsId);
+    loadScript("https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(CFG.ga4Id || CFG.googleAdsId));
   }
 
   if (CFG.metaPixelId) {
@@ -44,7 +47,14 @@
   function track(event, data) {
     data = data || {};
     try { window.dataLayer.push(Object.assign({ event: event }, data)); } catch (e) {}
-    if (!CFG.gtmId && window.gtag) { try { window.gtag("event", event, data); } catch (e) {} }
+    if (!CFG.gtmId && window.gtag) {
+      try { window.gtag("event", event, Object.assign({ transport_type: "beacon" }, data)); } catch (e) {}
+      // Conversões do Google Ads (só com ID e rótulo preenchidos)
+      var label = event === "lead" ? CFG.adsLeadLabel : (event === "whatsapp_click" ? CFG.adsWhatsappLabel : "");
+      if (CFG.googleAdsId && label) {
+        try { window.gtag("event", "conversion", { send_to: CFG.googleAdsId + "/" + label, transport_type: "beacon" }); } catch (e) {}
+      }
+    }
     if (window.fbq) {
       try {
         if (event === "lead") window.fbq("track", "Lead");
@@ -53,6 +63,17 @@
       } catch (e) {}
     }
   }
+
+  /* Formulário do RD: o envio conta como "lead" (GA4, Google Ads e Pixel) */
+  document.addEventListener("submit", function (e) {
+    var f = e.target;
+    if (!f || !f.closest || !f.closest("#rd-form-wrap")) return;
+    var obrig = f.querySelectorAll("[required], .required input, input.required");
+    var faltando = Array.prototype.some.call(obrig, function (i) { return !String(i.value || "").trim(); });
+    var email = f.querySelector("input[type=email], input[name=email]");
+    var emailOk = !email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value);
+    if (!faltando && emailOk && !f.__fmLead) { f.__fmLead = true; track("lead", { formulario: "rd_floresta_modelo" }); }
+  }, true);
 
   /* ---------------------------------------------------------
      1b. Movimento: rolagem suave, cabeçalho, palavras, escalonamento
