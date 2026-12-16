@@ -14,8 +14,8 @@
   --areia:#FFFFFF;        /* fundo claro: branco limpo (sem bege) */
   --areia-2:#F0F2EF;      /* cinza-claro neutro para alternar seções */
   --branco:#FFFFFF;
-  --ambar:#A94F2E;        /* terracota discreta: único acento, só nos CTAs */
-  --ambar-hover:#934226;
+  --ambar:#B50404;        /* vermelho da marca: único acento, só nos CTAs */
+  --ambar-hover:#8F0303;
   --tinta:#23272A;        /* preto suave / grafite: tipografia */
   --tinta-2:#555B58;
   --linha:rgba(35,39,42,.14);
@@ -82,7 +82,7 @@ a{color:inherit}
   font:600 1rem/1.2 var(--sans);text-decoration:none;cursor:pointer;text-align:center;
   background:var(--ambar);color:var(--branco);border:0;border-radius:var(--radius);
   transition:background-color .2s ease, transform .2s ease, box-shadow .2s ease}
-.btn:hover{background:var(--ambar-hover);transform:translateY(-1px);box-shadow:0 6px 18px -8px rgba(169,79,46,.55)}
+.btn:hover{background:var(--ambar-hover);transform:translateY(-1px);box-shadow:0 6px 18px -8px rgba(181,4,4,.45)}
 .btn:active{transform:none}
 .btn[disabled]{opacity:.7;cursor:progress;transform:none}
 .btn--block{width:100%}
@@ -529,7 +529,7 @@ html.lenis,html.lenis body{height:auto}
   margin:6px 0 0!important;padding:14px 28px!important;font:600 1rem/1.2 var(--sans)!important;color:var(--branco)!important;
   background:var(--ambar)!important;border:0!important;border-radius:var(--radius)!important;box-shadow:none!important;cursor:pointer;
   text-transform:none!important;letter-spacing:0!important;transition:background-color .2s ease, transform .2s ease, box-shadow .2s ease}
-.rd-form button:hover,.rd-form input[type=submit]:hover{background:var(--ambar-hover)!important;transform:translateY(-1px);box-shadow:0 6px 18px -8px rgba(169,79,46,.55)!important}
+.rd-form button:hover,.rd-form input[type=submit]:hover{background:var(--ambar-hover)!important;transform:translateY(-1px);box-shadow:0 6px 18px -8px rgba(181,4,4,.45)!important}
 .rd-form a{color:var(--musgo)!important;font-weight:500}
 .rd-form p,.rd-form .bricks--component-text{font-size:.85rem;color:var(--tinta-2)}
 .rd-fallback{text-align:center}
