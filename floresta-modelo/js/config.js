@@ -5,7 +5,7 @@ window.FM_CONFIG = {
   /* Rastreamento (deixe vazio para não carregar) */
   gtmId: "",            // ex.: "GTM-XXXXXXX"
   ga4Id: "G-V73C38H88X", // GA4 da IBF (mesma propriedade do site principal)
-  metaPixelId: "",      // ex.: "123456789012345"
+  metaPixelId: "365527870856019", // IBF PIXEL (PRINCIPAL), conta IBF 2
   googleAdsId: "AW-10796183325", // Google Ads da conta IBF.com (587-077-6747), onde rodam as campanhas
   googleAdsExtraIds: ["AW-755203099"], // outra tag do Google Ads presente no site principal (só público)
   adsLeadLabel: "",     // rótulo da conversão de envio do formulário, ex.: "AbCdEfGhIj"
