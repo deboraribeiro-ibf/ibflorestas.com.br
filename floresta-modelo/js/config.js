@@ -6,6 +6,9 @@ window.FM_CONFIG = {
   gtmId: "",            // ex.: "GTM-XXXXXXX"
   ga4Id: "",            // ex.: "G-XXXXXXXXXX" (use só se não usar o GTM)
   metaPixelId: "",      // ex.: "123456789012345"
+  googleAdsId: "",      // ex.: "AW-123456789" (sem GTM; com GTM, configure no contêiner)
+  adsLeadLabel: "",     // rótulo da conversão de envio do formulário, ex.: "AbCdEfGhIj"
+  adsWhatsappLabel: "", // rótulo da conversão de clique no WhatsApp
 
   /* Vídeo do hero: URL de incorporação (YouTube/Vimeo) ou arquivo .mp4 */
   videoEmbedUrl: "https://youtu.be/ggpAV-8u3R0", // link do YouTube (qualquer formato) ou arquivo .mp4
