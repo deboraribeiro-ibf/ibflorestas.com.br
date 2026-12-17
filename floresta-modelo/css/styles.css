@@ -570,3 +570,4 @@ h3{font-size:1.4rem;letter-spacing:.02em}
 /* frases de destaque em texto corrido: Montserrat Light */
 .panorama__text,.band p,.step--final p,.person__quote{font-family:var(--sans);font-weight:300}
 .panorama__text strong,.band p strong{font-weight:700}
+.disclaimer{font-size:.74rem;color:rgba(255,255,255,.55);margin-top:28px;padding-top:18px}
