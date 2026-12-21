@@ -581,3 +581,5 @@ h3{font-size:1.4rem;letter-spacing:.02em}
 .hero__agendar:hover .icon{color:#FFFFFF}
 .hero__agendar:focus-visible{outline:3px solid #FFFFFF;outline-offset:3px}
 @media (max-width:640px){.hero__agendar{display:flex;justify-content:center;width:100%}}
+.icon--wa{width:20px;height:20px}
+.social__link .icon--wa,.social__link use[href="#i-whatsapp"]{width:18px;height:18px}
