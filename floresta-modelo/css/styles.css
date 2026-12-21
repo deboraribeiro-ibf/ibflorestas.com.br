@@ -583,3 +583,12 @@ h3{font-size:1.4rem;letter-spacing:.02em}
 @media (max-width:640px){.hero__agendar{display:flex;justify-content:center;width:100%}}
 .icon--wa{width:20px;height:20px}
 .social__link .icon--wa,.social__link use[href="#i-whatsapp"]{width:18px;height:18px}
+/* Dobra "O modelo": três pilares + frase de fechamento */
+.pillars{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:1px;background:var(--linha);border:1px solid var(--linha);border-radius:var(--radius);overflow:hidden}
+.pillar{background:var(--branco);padding:28px 24px 30px;display:flex;flex-direction:column;gap:10px}
+.pillar .icon{width:30px;height:30px;color:var(--ambar)}
+.pillar h3{font-size:1.5rem;color:var(--floresta);margin-top:4px}
+.pillar p{margin:0;color:var(--tinta-2);line-height:1.6}
+.pillars__close{max-width:46ch;margin:clamp(32px,5vw,52px) 0 0;font-size:clamp(1.1rem,1.8vw,1.35rem);line-height:1.5;color:var(--tinta)}
+.pillars__close strong{color:var(--floresta)}
+@media (min-width:760px){.pillars{grid-template-columns:repeat(3,minmax(0,1fr))}}
