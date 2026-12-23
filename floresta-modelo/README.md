@@ -12,8 +12,6 @@ js/main.js                     Comportamento: vídeo, CTA fixo, UTMs, formulári
 assets/img/                    Fotos (WebP + JPG) e logo (SVG)
 assets/og/                     Imagem de compartilhamento 1200×630
 assets/icons/                  Favicon e ícone para celular (a partir do logo IBF)
-politica-de-privacidade.html   Placeholder
-termos.html                    Placeholder
 .nojekyll                      Faz o GitHub Pages servir os arquivos como estão
 ```
 
@@ -27,7 +25,6 @@ termos.html                    Placeholder
 | `index.html` → Dobra 1 | Capa do vídeo; chamada de contato (comentada, opcional) |
 | `index.html` → Dobras 3 a 5 | Dados da visita, fotos e profissionais (tudo marcado com `[ ]`) |
 | `index.html` → rodapé | Razão social, CNPJ, endereço, contatos |
-| `politica-de-privacidade.html`, `termos.html` | Textos aprovados pelo jurídico |
 
 Com o `formEndpoint` vazio, o formulário funciona em **modo de teste**: valida e mostra a mensagem de sucesso, mas não envia dados.
 

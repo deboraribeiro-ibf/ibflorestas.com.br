@@ -593,3 +593,5 @@ h3{font-size:1.4rem;letter-spacing:.02em}
 .pillars__close{max-width:46ch;margin:clamp(32px,5vw,52px) 0 0;font-size:clamp(1.1rem,1.8vw,1.35rem);line-height:1.5;color:var(--tinta)}
 .pillars__close strong{color:var(--floresta)}
 @media (min-width:760px){.pillars{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.form-privacy{margin:16px 0 0;font-size:.8rem;line-height:1.5;color:var(--tinta-2);text-align:center}
+.form-privacy a{color:inherit;text-decoration:underline;text-underline-offset:2px}
