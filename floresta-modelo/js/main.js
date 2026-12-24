@@ -357,7 +357,7 @@
     if (playBtn) playBtn.addEventListener("click", function () { startVideo(false); });
     // YouTube: começa sozinho, sem som, assim que a página abre
     // (quem pediu "menos movimento" ou "economia de dados" continua com o clique)
-    if (vid) {
+    if (vid && !reduce && !(navigator.connection && navigator.connection.saveData)) {
       if (document.readyState === "complete") startVideo(true);
       else window.addEventListener("load", function () { startVideo(true); });
     }
