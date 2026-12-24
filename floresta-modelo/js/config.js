@@ -33,8 +33,7 @@ window.FM_CONFIG = {
 /* Aviso de cookies (js/consentimento.js): Google e Meta só carregam depois da escolha */
 window.CONSENTIMENTO = {
   politica: "https://ibflorestas.com.br/politica-de-privacidade",
-  cor: "#0C3733",
-  titulo: "Barlow Condensed"
+  cor: "#0C3733"
 };
 
 /* Marca que o JavaScript está ativo (habilita as animações de entrada) */
