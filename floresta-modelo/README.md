@@ -8,6 +8,7 @@ Landing page da Floresta Modelo (visita guiada ao polo de mogno africano), em HT
 index.html                     Página (7 dobras + rodapé)
 css/styles.css                 Estilos (mobile-first)
 js/config.js                   ← ÚNICO lugar para IDs, vídeo e endpoint do formulário
+js/consentimento.js            Aviso de cookies: Google e Meta só carregam depois do aceite
 js/main.js                     Comportamento: vídeo, CTA fixo, UTMs, formulário, rastreamento
 assets/img/                    Fotos (WebP + JPG) e logo (SVG)
 assets/og/                     Imagem de compartilhamento 1200×630
