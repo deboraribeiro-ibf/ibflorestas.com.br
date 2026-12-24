@@ -14,29 +14,58 @@
      --------------------------------------------------------- */
   window.dataLayer = window.dataLayer || [];
 
-  if (CFG.gtmId) {
-    // Com GTM, GA4 / Google Ads / Pixel podem ser configurados dentro do contêiner
-    window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
-    loadScript("https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(CFG.gtmId));
-  } else if (CFG.ga4Id || CFG.googleAdsId) {
-    // Sem GTM: gtag.js direto, com GA4 e/ou Google Ads
-    window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag("js", new Date());
-    if (CFG.ga4Id) window.gtag("config", CFG.ga4Id);
-    if (CFG.googleAdsId) window.gtag("config", CFG.googleAdsId);
-    (CFG.googleAdsExtraIds || []).forEach(function (id) { if (id) window.gtag("config", id); });
-    loadScript("https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(CFG.ga4Id || CFG.googleAdsId));
-  }
+  // Nada do Google ou da Meta carrega antes da escolha no aviso de cookies (js/consentimento.js).
+  // c = { medicao: true/false, anuncios: true/false }
+  var medindo = {};
+  function medir(c) {
+    if (!c || (!c.medicao && !c.anuncios && !medindo.google)) return;
+    var sinais = {
+      analytics_storage: c.medicao ? "granted" : "denied",
+      ad_storage: c.anuncios ? "granted" : "denied",
+      ad_user_data: c.anuncios ? "granted" : "denied",
+      ad_personalization: c.anuncios ? "granted" : "denied"
+    };
+    if (!medindo.gtag) { medindo.gtag = function () { window.dataLayer.push(arguments); }; }
+    medindo.gtag("consent", medindo.google ? "update" : "default", sinais);
 
-  if (CFG.metaPixelId) {
-    (function (f, b, e, v, n, t, s) {
-      if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
-      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = true; n.version = "2.0"; n.queue = [];
-      t = b.createElement(e); t.async = true; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
-    })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
-    window.fbq("init", CFG.metaPixelId);
-    window.fbq("track", "PageView");
+    if (CFG.gtmId) {
+      // Com GTM, GA4 / Google Ads / Pixel são configurados dentro do contêiner.
+      // A tag da Meta precisa exigir "ad_storage" nas configurações de consentimento do GTM.
+      if (!medindo.google) {
+        medindo.google = true;
+        window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+        loadScript("https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(CFG.gtmId));
+      }
+    } else {
+      // Sem GTM: gtag.js direto, com GA4 e/ou Google Ads
+      var ga = c.medicao && CFG.ga4Id, ads = c.anuncios && CFG.googleAdsId;
+      if ((ga || ads) && !medindo.google) {
+        medindo.google = true;
+        window.gtag = medindo.gtag;
+        window.gtag("js", new Date());
+        loadScript("https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(ga || ads));
+      }
+      if (ga && !medindo.ga) { medindo.ga = true; window.gtag("config", CFG.ga4Id); }
+      if (ads && !medindo.ads) {
+        medindo.ads = true;
+        window.gtag("config", CFG.googleAdsId);
+        (CFG.googleAdsExtraIds || []).forEach(function (id) { if (id) window.gtag("config", id); });
+      }
+    }
+
+    if (c.anuncios && CFG.metaPixelId && !medindo.pixel) {
+      medindo.pixel = true;
+      (function (f, b, e, v, n, t, s) {
+        if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+        if (!f._fbq) f._fbq = n; n.push = n; n.loaded = true; n.version = "2.0"; n.queue = [];
+        t = b.createElement(e); t.async = true; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+      })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+      window.fbq("init", CFG.metaPixelId);
+      window.fbq("track", "PageView");
+    }
   }
+  medir(window.Consentimento && window.Consentimento.ler());
+  document.addEventListener("consentimento", function (e) { medir(e.detail); });
 
   function loadScript(src) {
     var s = document.createElement("script");
