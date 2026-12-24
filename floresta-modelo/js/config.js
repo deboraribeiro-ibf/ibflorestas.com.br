@@ -32,7 +32,7 @@ window.FM_CONFIG = {
 
 /* Aviso de cookies (js/consentimento.js): Google e Meta só carregam depois da escolha */
 window.CONSENTIMENTO = {
-  politica: "https://ibflorestas.com.br/politica-de-privacidade",
+  politica: "https://ibflorestas.com.br/politica-de-privacidade/",
   cor: "#0C3733"
 };
 
